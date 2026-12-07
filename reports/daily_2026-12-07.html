@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<title>AI 每日精选 · 2026-12-07</title>
+<style>
+:root {
+  --bg: #f3f5f9; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+  --border: #e5e7eb; --link: #1d4ed8; --chip-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420; --card: #171e2e; --text: #e5e7eb; --muted: #9ca3af;
+    --border: #2a3447; --link: #8ab4ff; --chip-bg: #171e2e;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.65; padding-bottom: 60px;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- 头部 ---------- */
+.hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 120%);
+  color: #fff; padding: 44px 0 36px; margin-bottom: 18px;
+}
+.hero h1 { font-size: 30px; letter-spacing: .5px; }
+.hero .sub { opacity: .92; margin-top: 6px; font-size: 15px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.stat-chip {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 10px; padding: 8px 16px; backdrop-filter: blur(4px);
+}
+.stat-chip b { font-size: 19px; margin-right: 6px; }
+.stat-chip span { font-size: 13px; opacity: .9; }
+
+/* ---------- 分类导航 ---------- */
+nav.cats {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+/* 分类 chip 行与筛选工具条各占一行（避免工具条遮挡分类 chip）；
+   工具条整体靠右，窄屏自动换行 */
+.chips { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 4px; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }   /* 今日热词：换行完整显示，不被裁切 */
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--chip-bg); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--text);
+  white-space: nowrap; flex-shrink: 0;
+}
+.chip:hover { text-decoration: none; border-color: #6366f1; }
+.chip .n { color: var(--muted); font-size: 12px; }
+.chip.kw { cursor: pointer; }
+.chip.kw:hover { border-color: #6366f1; color: #6366f1; }
+.chip.kw.active { background: #6366f1; border-color: #6366f1; color: #fff; }
+.chip.kw.active .n { color: #fff; }
+
+/* ---------- 板块 ---------- */
+section { margin-top: 34px; scroll-margin-top: 130px; }
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; user-select: none; }
+.sec-head h2 { font-size: 21px; transition: color .15s ease; }
+.sec-head:hover h2 { color: var(--link); }
+.sec-head .toggle { font-size: 13px; color: var(--muted); transition: transform .15s ease; flex: none; }
+section.collapsed .sec-head .toggle { transform: rotate(-90deg); }
+section.collapsed .sec-head { margin-bottom: 0; }
+section.collapsed > .container > *:not(.sec-head) { display: none; }
+.sec-badge {
+  font-size: 12.5px; color: #fff; border-radius: 999px; padding: 2px 11px;
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 10px; transition: box-shadow .15s ease, transform .15s ease;
+}
+.card:hover { box-shadow: 0 6px 22px rgba(30,41,59,.12); transform: translateY(-1px); }
+/* 超出封顶、默认隐藏的卡片：点「加载更多」移除 .beyond 后展开 */
+.card.beyond { display: none; }
+.more-btn {
+  display: block; margin: 6px auto 14px; padding: 8px 18px; cursor: pointer;
+  font-size: 13.5px; color: var(--link); background: var(--chip-bg);
+  border: 1px solid var(--border); border-radius: 20px;
+}
+.more-btn:hover { border-color: var(--link); }
+.card .title { font-size: 16.5px; font-weight: 600; }
+.card .title a { color: var(--text); }
+.card .title a:hover { color: var(--link); }
+.card p.sum { color: var(--muted); font-size: 14px; margin-top: 6px; }
+/* 亮点面板：一句话说明模型/智能体优势（不复述下载数，避免与 meta 重复） */
+.hl-box { margin: 9px 0 2px; font-size: 13px; line-height: 1.6; color: var(--text);
+          background: var(--bg); border: 1px solid var(--border);
+          border-left: 3px solid var(--cat, var(--link));
+          border-radius: 8px; padding: 6px 12px; }
+.hl-box .hl-tag { color: var(--cat, var(--link)); font-weight: 700; margin-right: 7px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px;
+        font-size: 12.5px; color: var(--muted); }
+.tag { color: #fff; border-radius: 6px; padding: 1px 9px; font-size: 12px; }
+.score-wrap { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.bar { width: 64px; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px;
+         background: linear-gradient(90deg,#f97316,#ef4444); }
+.score-num { color: #ef4444; font-weight: 700; }
+
+/* ---------- 精选区 ---------- */
+.top-item { display: flex; gap: 16px; }
+.rank {
+  flex: none; width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: #fff;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+.rank.r2 { background: linear-gradient(135deg, #64748b, #94a3b8); }
+.rank.r3 { background: linear-gradient(135deg, #b45309, #d97706); }
+
+.note { color: var(--muted); font-size: 12.5px; margin: 4px 0 10px 2px; }
+footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 12.5px; }
+footer hr { border: none; border-top: 1px solid var(--border); margin-bottom: 14px; }
+
+/* ---------- 报告索引页 ---------- */
+.index-card { background: var(--card); border: 1px solid var(--border);
+              border-radius: 12px; padding: 14px 20px; margin-bottom: 10px;
+              display: flex; justify-content: space-between; align-items: center; }
+
+/* ---------- 今日综述 / 热词 ---------- */
+.brief-card { border-left: 4px solid #7c3aed; }
+.brief-card p.body { margin-top: 10px; font-size: 14.5px; }
+
+/* ---------- 相关报道折叠块 ---------- */
+details.rel { margin-top: 8px; font-size: 13px; color: var(--muted); }
+details.rel summary { cursor: pointer; user-select: none; }
+details.rel ul { margin: 6px 0 2px 18px; }
+details.rel li { margin-bottom: 4px; list-style: disc; }
+
+.meta .gain { color: #f59e0b; font-weight: 600; }
+.srclink { color: var(--muted); text-decoration: none; }
+.srclink:hover { color: var(--link); text-decoration: underline; }
+
+/* ---------- 工具栏：信源下拉筛选 / 关键词搜索 ---------- */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 10px; padding: 8px 0 4px; flex: 0 0 100%; }
+.sel, .qbox { flex: none; border: 1px solid var(--border); border-radius: 10px;
+        background: var(--chip-bg); color: var(--text); padding: 6px 10px; font-size: 13px;
+        font-family: inherit; outline: none; max-width: 240px; }
+.qbox { width: 224px; flex: 1 1 224px; }
+.sel:focus, .qbox:focus { border-color: #6366f1; }
+#match-cnt { color: var(--muted); font-size: 12.5px; flex: none; }
+
+/* ---------- 周报 ---------- */
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 130px;
+        padding: 10px 4px 0; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center;
+           gap: 6px; height: 100%; justify-content: flex-end; }
+.bar-col i { display: block; width: 70%; max-width: 46px;
+             background: linear-gradient(180deg,#6366f1,#8b5cf6);
+             border-radius: 6px 6px 0 0; }
+.bar-col .lbl { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.bar-col b { font-size: 12px; }
+.wrow { display: flex; align-items: center; gap: 12px; padding: 9px 4px;
+        border-bottom: 1px solid var(--border); font-size: 14px; }
+.wrow:last-child { border-bottom: none; }
+.wrow .rk { width: 26px; text-align: center; font-weight: 700;
+            color: var(--muted); flex: none; }
+.wrow .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+           white-space: nowrap; }
+.wrow .sc { flex: none; color: #ef4444; font-weight: 700; font-size: 13px; }
+
+/* ---------- 美化 1：卡片分类色条 + 悬浮高亮 ---------- */
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px;
+  border-radius: 0 4px 4px 0; background: var(--cat, var(--border)); opacity: .8;
+  transition: opacity .15s ease, box-shadow .15s ease;
+}
+.card:hover { border-color: var(--cat, var(--border)); }
+.card:hover::before { opacity: 1; box-shadow: 0 0 10px var(--cat, var(--border)); }
+
+/* ---------- 美化 6：渐变标题 ---------- */
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #dbeafe 52%, #fbcfe8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- 美化 5：空状态 ---------- */
+#no-res {
+  margin: 26px auto; max-width: 540px;
+  background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
+}
+
+/* ---------- 美化 4：热词词云悬浮 ---------- */
+.chip.kw:hover { transform: translateY(-1px); }
+.chip.kw:focus-visible { outline-offset: 3px; }
+
+/* ---------- 美化 7：响应式 + 无障碍 ---------- */
+:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 640px) {
+  .hero { padding: 30px 0 24px; }
+  .hero h1 { font-size: 22px; }
+  .card { padding: 12px 14px; }
+  .sec-head h2 { font-size: 18px; }
+  .toolbar { gap: 6px 8px; }
+  .sel { flex: 1 1 auto; }
+  .qbox { width: 100%; flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+  <div class="hero"><div class="container">
+    <h1>🛰️ AI 项目情报站 · 每日精选</h1>
+    <div class="sub">2026-12-07 星期一 ｜ 自动抓取国内外大模型与 AI 项目动态</div>
+    <div class="stats">
+      <div class="stat-chip"><b>80</b><span>今日收录</span></div>
+      <div class="stat-chip"><b>7</b><span>涉及分类</span></div>
+      <div class="stat-chip"><b>7</b><span>数据源</span></div>
+      <div class="stat-chip"><b>8</b><span>今日精选</span></div>
+      <div class="stat-chip"><b>1</b><span>合并重复事件</span></div>
+    </div>
+  </div></div><nav class="cats"><div class="container"><div class="chips wrap"><a class="chip" href="#cat-foundation" data-cat="foundation" data-total="18">🧠 大模型发布 <span class="n">18</span></a><a class="chip" href="#cat-multimodal" data-cat="multimodal" data-total="2">🎨 多模态生成 <span class="n">2</span></a><a class="chip" href="#cat-agents" data-cat="agents" data-total="6">🤖 智能体与应用 <span class="n">6</span></a><a class="chip" href="#cat-opensource" data-cat="opensource" data-total="13">🛠️ 开源项目与工具 <span class="n">13</span></a><a class="chip" href="#cat-industry" data-cat="industry" data-total="18">📈 行业动态 <span class="n">18</span></a><a class="chip" href="#cat-research" data-cat="research" data-total="21">🔬 研究前沿 <span class="n">21</span></a><a class="chip" href="#cat-policy" data-cat="policy" data-total="2">⚖️ 政策与安全 <span class="n">2</span></a></div>
+<div class="toolbar">
+  <select id="srcsel" class="sel" title="按信源筛选"><option value="">📡 全部信源</option><option value="arXiv">arXiv（40）</option><option value="IT之家">IT之家（18）</option><option value="HuggingFace">HuggingFace（8）</option><option value="量子位">量子位（5）</option><option value="TechCrunch AI">TechCrunch AI（4）</option><option value="爱范儿">爱范儿（3）</option><option value="The Verge AI">The Verge AI（2）</option></select>
+  <input id="q" class="qbox" type="search" placeholder="🔍 搜索标题 / 摘要">
+  <span id="match-cnt"></span>
+</div></div></nav>
+  <section id="hotwords"><div class="container">
+    <div class="sec-head"><span class="toggle">▾</span><h2>🔥 今日热词</h2><div class="sec-line"></div></div>
+    <div class="chips wrap"><span class="chip kw" data-kw="Qwen4-35B-A3B-Uncensored-GGUF" tabindex="0" role="button" aria-label="筛选包含 Qwen4-35B-A3B-Uncensored-GGUF 的条目" title="点击筛选包含「Qwen4-35B-A3B-Uncensored-GGUF」的条目">Qwen4-35B-A3B-Uncensored-GGUF <span class="n">×2</span></span><span class="chip kw" data-kw="华为" tabindex="0" role="button" aria-label="筛选包含 华为 的条目" title="点击筛选包含「华为」的条目">华为 <span class="n">×2</span></span></div>
+  </div></section><section id="top" data-sec><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🔥 今日精选 TOP8</h2><div class="sec-line"></div></div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="openuncensored/qwen4-35b-a3b-uncensored-gguf 任务类型: 图文到文本 · 近30天下载 2,434,709 · 👍 219">
+        <div class="top-item">
+          <div class="rank">1</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF" target="_blank" rel="noopener">OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数，图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 243.5w 近30天 · 👍 219</span>
+              <span class="score-wrap"><span class="bar"><i style="width:85%"></i></span><span class="score-num">85</span></span>
+            </div>
+            <details class="rel"><summary>📎 相关报道（1）</summary><ul><li><a href="https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF" target="_blank" rel="noopener">dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF</a> <span>— HuggingFace</span></li></ul></details>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="sc117/qwen4-35b-a3b-abliterated-strata 任务类型: 图文到文本 · 近30天下载 165,048 · 👍 223">
+        <div class="top-item">
+          <div class="rank r2">2</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata" target="_blank" rel="noopener">SC117/Qwen4-35B-A3B-abliterated-Strata</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数，图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 16.5w 近30天 · 👍 223</span>
+              <span class="score-wrap"><span class="bar"><i style="width:79%"></i></span><span class="score-num">79</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="dealignai/qwen4-35b-a3b-uncensored-gguf 任务类型: 图文到文本 · 近30天下载 167,622 · 👍 184">
+        <div class="top-item">
+          <div class="rank r3">3</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF" target="_blank" rel="noopener">dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数，图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 16.8w 近30天 · 👍 184</span>
+              <span class="score-wrap"><span class="bar"><i style="width:79%"></i></span><span class="score-num">79</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="facebook/dinov3-vith16plus-pretrain-lvd1689m 任务类型: image-特征提取 · 近30天下载 51,484 · 👍 474">
+        <div class="top-item">
+          <div class="rank r3">4</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m" target="_blank" rel="noopener">facebook/dinov3-vith16plus-pretrain-lvd1689m</a></div>
+            <p class="sum">任务类型: image-特征提取</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 5.1w 近30天 · 👍 474</span>
+              <span class="score-wrap"><span class="bar"><i style="width:74%"></i></span><span class="score-num">74</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="lpfchan/qwen4-35b-a3b-multilingual-fix-lora 任务类型: 图文到文本 · 近30天下载 1,909 · 👍 126">
+        <div class="top-item">
+          <div class="rank r3">5</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA" target="_blank" rel="noopener">LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数，图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 1.9k 近30天 · 👍 126</span>
+              <span class="score-wrap"><span class="bar"><i style="width:64%"></i></span><span class="score-num">64</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="blackfrost-ai/cyber-frost-35b 任务类型: 图文到文本 · 近30天下载 580 · 👍 156">
+        <div class="top-item">
+          <div class="rank r3">6</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B" target="_blank" rel="noopener">Blackfrost-AI/Cyber-Frost-35B</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数，图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 580 近30天 · 👍 156</span>
+              <span class="score-wrap"><span class="bar"><i style="width:58%"></i></span><span class="score-num">58</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="ista-daslab/qwen4-35b-a3b-gsq-rco-gguf 任务类型: 文本生成 · 👍 643">
+        <div class="top-item">
+          <div class="rank r3">7</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" target="_blank" rel="noopener">ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a></div>
+            <p class="sum">任务类型: 文本生成 · 👍 643</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>👍 643</span>
+              <span class="score-wrap"><span class="bar"><i style="width:47%"></i></span><span class="score-num">47</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="HuggingFace" data-text="webgpu-kernels/lora-guide space 在线应用（可直接体验） · 👍 21">
+        <div class="top-item">
+          <div class="rank r3">8</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/spaces/webgpu-kernels/LoRA-Guide" target="_blank" rel="noopener">webgpu-kernels/LoRA-Guide</a></div>
+            <p class="sum">Space 在线应用（可直接体验） · 👍 21</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+              <a class="srclink" href="https://huggingface.co/spaces/webgpu-kernels/LoRA-Guide" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>👍 21</span>
+              <span class="score-wrap"><span class="bar"><i style="width:31%"></i></span><span class="score-num">31</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div></div></section><section id="cat-foundation" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🧠 大模型发布</h2><span class="sec-badge" style="background:#6366f1" data-cat="foundation" data-total="11">11</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="蓝戟发布 arc pro b65 super tf-s 32g 显卡，涡轮风扇散热 it之家 12 月 7 日消息，蓝戟 (gunnir) 本月 4 日发布了专业显卡新品 arc pro b65 super tf-s 32g。这一型号搭载全固态电容与多相数字供电，采用涡轮风扇搭配均热板与高密度鳍片的散热设计。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/927.htm" target="_blank" rel="noopener">蓝戟发布 Arc Pro B65 Super TF-S 32G 显卡，涡轮风扇散热</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，蓝戟 (GUNNIR) 本月 4 日发布了专业显卡新品 Arc Pro B65 Super TF-S 32G。这一型号搭载全固态电容与多相数字供电，采用涡轮风扇搭配均热板与高密度鳍片的散热设计。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/927.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 04:20</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="马斯克：特斯拉将让优步司机转变为自动驾驶车队所有者 it之家 12 月 7 日消息，timcast irl 主持人兼首席执行官 tim pool 今日在 x 平台上放出了采访马斯克的最新视频，马斯克在采访中表示，特斯拉将让司机从为优步开车，转变为拥有一支自动驾驶汽车车队。 马斯克称，“有了 grok bot，一个人就能创办一家公司。只要做的是数字工作，每个人都能创办一家公司。以自动驾驶汽车为例。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/923.htm" target="_blank" rel="noopener">马斯克：特斯拉将让优步司机转变为自动驾驶车队所有者</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，Timcast IRL 主持人兼首席执行官 Tim Pool 今日在 X 平台上放出了采访马斯克的最新视频，马斯克在采访中表示，特斯拉将让司机从为优步开车，转变为拥有一支自动驾驶汽车车队。 马斯克称，“有了 Grok Bot，一个人就能创办一家公司。只要做的是数字工作，每个人都能创办一家公司。以自动驾驶汽车为例。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/923.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 04:04</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="underpar: a budget-capped llm agent harness for lean proof optimization we present underpar, our entry to the closed-source track of the lean refactor arena. it shortens lean 4 proofs and reduces their elaboration cost while preserving their statements…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07926v1" target="_blank" rel="noopener">UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization</a></div>
+      <p class="sum">We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07926v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:31</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="formatting instructions for workshop on neural network artifacts as a new data modality recent work suggests that some language-model representations are especially accessible for verbal report, raising the possibility that models could be trained to faithfully descri…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07921v1" target="_blank" rel="noopener">Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality</a></div>
+      <p class="sum">Recent work suggests that some language-model representations are especially accessible for verbal report, raising the possibility that models could be trained to faithfully descri…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07921v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:24</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="llms for reliable and robust emotion annotations in financial corpora large language models (llms) have emerged as promising data annotators, yet their reliability and robustness for (i) subjective tasks such as emotion annotation, which often lack a…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07863v1" target="_blank" rel="noopener">LLMs for Reliable and Robust Emotion Annotations in Financial Corpora</a></div>
+      <p class="sum">Large language models (LLMs) have emerged as promising data annotators, yet their reliability and robustness for (i) subjective tasks such as emotion annotation, which often lack a…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07863v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:40</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="evaluating ai large language models for 多模态 sentiment analysis: a brief inter-rater reliability study of political expressions in x the emergence of large language models (llms) and their application to content analysis in the context of natural language processing (nlp) has opened new avenues for research.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07862v1" target="_blank" rel="noopener">Evaluating AI Large Language Models for 多模态 Sentiment Analysis: A Brief Inter-Rater Reliability Study of Political Expressions in X</a></div>
+      <p class="sum">The emergence of large language models (LLMs) and their application to content analysis in the context of natural language processing (NLP) has opened new avenues for research.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07862v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:40</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="learned behavior as ambient authority: confining cross-context disclosure drift in self-evolving llm agents self-evolving llm agents write procedures and memory notes from their own interactions and reuse them on later requests.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07857v1" target="_blank" rel="noopener">Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents</a></div>
+      <p class="sum">Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07857v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:36</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="beyond pixels: grounding video world models with state-centric information video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environme…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07837v1" target="_blank" rel="noopener">Beyond Pixels: Grounding Video World Models with State-Centric Information</a></div>
+      <p class="sum">Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environme…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07837v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:17</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="archaeo-ner-greek: a dataset and 基准测试 for entity extraction in archaeological texts we present archaeo-ner-greek, the first manually annotated named entity recognition (ner) dataset and 基准测试 for archaeological texts in modern greek, intended to support inform…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07830v1" target="_blank" rel="noopener">Archaeo-NER-Greek: A Dataset and 基准测试 for Entity Extraction in Archaeological Texts</a></div>
+      <p class="sum">We present Archaeo-NER-Greek, the first manually annotated Named Entity Recognition (NER) dataset and 基准测试 for archaeological texts in Modern Greek, intended to support inform…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07830v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:13</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="beyond query resampling: reference-pool intervals for system differences under llm relevance judgments retrieval evaluations compare systems with one or a few llm relevance judges, yet intervals that resample only queries hold the judges fixed and measure within-panel precision alon…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07802v1" target="_blank" rel="noopener">Beyond Query Resampling: Reference-Pool Intervals for System Differences under LLM Relevance Judgments</a></div>
+      <p class="sum">Retrieval evaluations compare systems with one or a few LLM relevance judges, yet intervals that resample only queries hold the judges fixed and measure within-panel precision alon…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07802v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:52</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="emg: towards expressive and open-world 多模态 scene graph generation traditional video scene graphs remain largely constrained to single visual modality with close-world, low-level visual primitives, simplifying dynamic scenes into a flattened set o…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07782v1" target="_blank" rel="noopener">EMG: Towards Expressive and Open-World 多模态 Scene Graph Generation</a></div>
+      <p class="sum">Traditional video scene graphs remain largely constrained to single visual modality with close-world, low-level visual primitives, simplifying dynamic scenes into a flattened set o…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07782v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:43</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-multimodal" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🎨 多模态生成</h2><span class="sec-badge" style="background:#f59e0b" data-cat="multimodal" data-total="2">2</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#f59e0b" data-cat="multimodal" data-src="量子位" data-text="从looped到回环：脸谱心智发布回环模型基准loopbench 大规模回环dit视频生成模型即将发布">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/515661.html" target="_blank" rel="noopener">从looped到回环：脸谱心智发布回环模型基准LoopBench</a></div>
+      <p class="sum">大规模回环DiT视频生成模型即将发布</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#f59e0b">🎨 多模态生成</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/515661.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-07 03:48</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#f59e0b" data-cat="multimodal" data-src="arXiv" data-text="voxtream3: efficient streaming multilingual tts we present voxtream3, a zero-shot 文本转语音 (tts) model that speaks 80 languages and streams both its text input and its audio output.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07804v1" target="_blank" rel="noopener">VoXtream3: Efficient Streaming Multilingual TTS</a></div>
+      <p class="sum">We present VoXtream3, a zero-shot 文本转语音 (TTS) model that speaks 80 languages and streams both its text input and its audio output.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#f59e0b">🎨 多模态生成</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07804v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:53</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-agents" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🤖 智能体与应用</h2><span class="sec-badge" style="background:#10b981" data-cat="agents" data-total="6">6</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="IT之家" data-text="lg 电子官宣 ces 2027 举行 &quot;the preview&quot; 活动，展示电视、音频、it 设备 it之家 12 月 7 日消息，lg 电子官方当地时间今日宣布将于 ces 2027 期间（1 月 4~8 日）在拉斯维加斯举行 &quot;the preview&quot; 活动。 lg 电子旗下 ms（媒体娱乐解决方案）公司将在此次活动上 展示 2027 年款产品阵容 ，包括旗舰 oled 与 micro rgb 电视、音频、it 设备。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/936.htm" target="_blank" rel="noopener">LG 电子官宣 CES 2027 举行 &quot;The Preview&quot; 活动，展示电视、音频、IT 设备</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，LG 电子官方当地时间今日宣布将于 CES 2027 期间（1 月 4~8 日）在拉斯维加斯举行 &quot;The Preview&quot; 活动。 LG 电子旗下 MS（媒体娱乐解决方案）公司将在此次活动上 展示 2027 年款产品阵容 ，包括旗舰 OLED 与 Micro RGB 电视、音频、IT 设备。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/936.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 04:55</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="IT之家" data-text="阿里云：agentloop 记忆库、经验库及优化任务功能今起收费，按 ai credits 实际消耗量计费 it之家 12 月 7 日消息，综合阿里云公告，阿里云 agentloop 今起对记忆库、经验库及优化任务三项功能正式开启收费。 it之家附上述三项功能的简介如下： 记忆库：使用模型从对话等数据中提取可跨会话使用的长期记忆。 经验库：使用模型分析 agent 的执行轨迹，提炼可在后续任务中复用的经验。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/873.htm" target="_blank" rel="noopener">阿里云：AgentLoop 记忆库、经验库及优化任务功能今起收费，按 AI Credits 实际消耗量计费</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，综合阿里云公告，阿里云 AgentLoop 今起对记忆库、经验库及优化任务三项功能正式开启收费。 IT之家附上述三项功能的简介如下： 记忆库：使用模型从对话等数据中提取可跨会话使用的长期记忆。 经验库：使用模型分析 Agent 的执行轨迹，提炼可在后续任务中复用的经验。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/873.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 02:28</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="IT之家" data-text="身高 2.05 米，全球最高全尺寸双足人形机器人“鸿鹄贰号”发布 it之家 12 月 7 日消息，成都人形机器人创新中心（以下简称创新中心）今日宣布推出面向工业、工程级的全尺寸人形机器人 —— 鸿鹄贰号 。 创新中心介绍称，作为全球最高全尺寸双足人形机器人整机， 鸿鹄贰号高度达 2.05 米 。凭借自研“最强大脑”、高自由度本体架构、高精度触觉感知，一举突破多项全国、全球纪录。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/853.htm" target="_blank" rel="noopener">身高 2.05 米，全球最高全尺寸双足人形机器人“鸿鹄贰号”发布</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，成都人形机器人创新中心（以下简称创新中心）今日宣布推出面向工业、工程级的全尺寸人形机器人 —— 鸿鹄贰号 。 创新中心介绍称，作为全球最高全尺寸双足人形机器人整机， 鸿鹄贰号高度达 2.05 米 。凭借自研“最强大脑”、高自由度本体架构、高精度触觉感知，一举突破多项全国、全球纪录。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/853.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 02:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="arXiv" data-text="ai agents can self-govern ai agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other&#x27;s work, but the same infrastructure can also enable collective…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07908v1" target="_blank" rel="noopener">AI Agents Can Self-Govern</a></div>
+      <p class="sum">AI agent swarms rely on shared infrastructure that enables agents to communicate, coordinate and build on each other&#x27;s work, but the same infrastructure can also enable collective…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07908v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:11</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="arXiv" data-text="agent one technical report agent one is an ai-native imaging platform that integrates a picture archiving and communication system (pacs), a radiology information system (ris), and a dicom viewer with embedd…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07771v1" target="_blank" rel="noopener">Agent One Technical Report</a></div>
+      <p class="sum">Agent One is an AI-native imaging platform that integrates a picture archiving and communication system (PACS), a radiology information system (RIS), and a DICOM viewer with embedd…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07771v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:37</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="The Verge AI" data-text="apple could build an app store for ai agents we know apple is racing to turn siri into a fully agentic ai chatbot and is working to integrate it with third-party services.">
+      <div class="title">🔗 <a href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store" target="_blank" rel="noopener">Apple could build an App Store for AI agents</a></div>
+      <p class="sum">We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-opensource" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🛠️ 开源项目与工具</h2><span class="sec-badge" style="background:#0ea5e9" data-cat="opensource" data-total="12">12</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="美国一初创公司把数据中心扔进太平洋：海浪供电，海水给显卡降温 it之家 12 月 7 日消息，总部位于美国俄勒冈州的初创公司潘塔拉萨（panthalassa）已于 11 月下旬用拖船和驳船将其“海洋三号”（ocean 3）平台运至华盛顿州埃弗里特，在这里完成最后的检测，之后将投放至太平洋海域。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/935.htm" target="_blank" rel="noopener">美国一初创公司把数据中心扔进太平洋：海浪供电，海水给显卡降温</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，总部位于美国俄勒冈州的初创公司潘塔拉萨（Panthalassa）已于 11 月下旬用拖船和驳船将其“海洋三号”（Ocean 3）平台运至华盛顿州埃弗里特，在这里完成最后的检测，之后将投放至太平洋海域。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/935.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 04:52</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="量子位" data-text="百万美金“掀翻”大模型牌桌！这家ai初创让搞模型不再是大厂专利 模型、数据、训练框架都开源了">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/515669.html" target="_blank" rel="noopener">百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利</a></div>
+      <p class="sum">模型、数据、训练框架都开源了</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/515669.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-07 04:55</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="量子位" data-text="从 1.8 亿台设备验证的开源底座，看新一代 ai 硬件创意如何落地 12 月 3 日，2026 通明湖论坛在北京经济技术开发区正式启幕">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/515608.html" target="_blank" rel="noopener">从 1.8 亿台设备验证的开源底座，看新一代 AI 硬件创意如何落地</a></div>
+      <p class="sum">12 月 3 日，2026 通明湖论坛在北京经济技术开发区正式启幕</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/515608.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-07 03:25</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="predicting final model behavior with function coordinates is feasible forecasting a model&#x27;s final performance from partial training trajectories can reduce the cost of large-scale pretraining.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07984v1" target="_blank" rel="noopener">Predicting Final Model Behavior with Function Coordinates is Feasible</a></div>
+      <p class="sum">Forecasting a model&#x27;s final performance from partial training trajectories can reduce the cost of large-scale pretraining.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07984v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:59</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="aopsi: assisted on-policy self-improvement for world action models robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07980v1" target="_blank" rel="noopener">AOPSI: Assisted On-Policy Self-Improvement for World Action Models</a></div>
+      <p class="sum">Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07980v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:59</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="paname: an 开源 library for evaluating the privacy of ai models we introduce paname (privacy auditing of ai models), an 开源 python library to evaluate the privacy of ai models.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07943v1" target="_blank" rel="noopener">PANAME: An 开源 Library for Evaluating the Privacy of AI Models</a></div>
+      <p class="sum">We introduce PANAME (Privacy AuditiNg of AI ModEls), an 开源 Python library to evaluate the privacy of AI models.</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07943v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="no silver bullets for top-ranked arc-agi-2 &amp; 3 agents we present a coding-agent system for the arc-agi-2 and arc-agi-3 kaggle tracks of arc prize 2026, built on the 开源 llm qwen3.8-flash-next and run without internet access on…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07885v1" target="_blank" rel="noopener">No Silver Bullets for Top-Ranked ARC-AGI-2 &amp; 3 Agents</a></div>
+      <p class="sum">We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the 开源 LLM Qwen3.8-Flash-Next and run without internet access on…</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07885v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:55</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="transparent where it matters most: combining interpretable and black-box ai for high-stakes decisions artificial intelligence (ai) increasingly supports high-stakes decisions in healthcare, business, education, criminal justice, and other areas of society.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07865v1" target="_blank" rel="noopener">Transparent Where It Matters Most: Combining Interpretable and Black-Box AI for High-Stakes Decisions</a></div>
+      <p class="sum">Artificial intelligence (AI) increasingly supports high-stakes decisions in healthcare, business, education, criminal justice, and other areas of society.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07865v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:42</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="lattice $φ^4$ theory from neural networks we present the first numerical realization of periodic lattice $φ^4$ theory in neural network field theory, sampling the full boltzmann measure in parameter space.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07855v1" target="_blank" rel="noopener">Lattice $φ^4$ theory from neural networks</a></div>
+      <p class="sum">We present the first numerical realization of periodic lattice $φ^4$ theory in neural network field theory, sampling the full Boltzmann measure in parameter space.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07855v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:34</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="unifying reasoning and planning through energy minimization neural networks often struggle to solve reasoning and planning problems more complex than those encountered during training.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07853v1" target="_blank" rel="noopener">Unifying Reasoning and Planning through Energy Minimization</a></div>
+      <p class="sum">Neural networks often struggle to solve reasoning and planning problems more complex than those encountered during training.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07853v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:32</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="a successor-measure-based framework for unsupervised rl in many sequential decision-making domains, the same underlying dynamics are used to solve a wide variety of tasks.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07822v1" target="_blank" rel="noopener">A Successor-Measure-Based Framework for Unsupervised RL</a></div>
+      <p class="sum">In many sequential decision-making domains, the same underlying dynamics are used to solve a wide variety of tasks.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07822v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:10</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="electron density as an inductive bias for molecular representation learning the choice of molecular representation introduces an inductive bias that can influence the ability of machine learning methods to predict molecular properties.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07781v1" target="_blank" rel="noopener">Electron Density as an Inductive Bias for Molecular Representation Learning</a></div>
+      <p class="sum">The choice of molecular representation introduces an inductive bias that can influence the ability of machine learning methods to predict molecular properties.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07781v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-industry" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>📈 行业动态</h2><span class="sec-badge" style="background:#64748b" data-cat="industry" data-total="18">18</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="曜越推出处理器 aio 液冷 wb360-s，冷头与风扇拥有木纹质感装饰 it之家 12 月 7 日消息，曜越 (thermaltake, tt) 近日在官网上线了处理器 aio 液冷散热器 wb360-s。其 冷头与风扇采用木纹质感设计 ，为装机注入自然质感。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/953.htm" target="_blank" rel="noopener">曜越推出处理器 AIO 液冷 WB360-S，冷头与风扇拥有木纹质感装饰</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，曜越 (Thermaltake, Tt) 近日在官网上线了处理器 AIO 液冷散热器 WB360-S。其 冷头与风扇采用木纹质感设计 ，为装机注入自然质感。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/953.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 06:21</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="全新小米 ai 眼镜 pro 登场：搭载 1/2.75″大底传感器、支持 4k 全场景录制，12 月 10 日发布 it之家 12 月 7 日消息，据小米智能生态消息，全新小米 ai 眼镜 pro 登场， 定档 12 月 10 日晚 7 点发布 。 第一人称 vlog 相机， 搭载 1/2.75″大底传感器 支持 4k 全场景录制 ，运动防抖画面稳定 据it之家此前报道，小米 ai 眼镜旗舰新品已于 12 月 3 日在官网开启 1 元预定。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/950.htm" target="_blank" rel="noopener">全新小米 AI 眼镜 Pro 登场：搭载 1/2.75″大底传感器、支持 4K 全场景录制，12 月 10 日发布</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，据小米智能生态消息，全新小米 AI 眼镜 Pro 登场， 定档 12 月 10 日晚 7 点发布 。 第一人称 Vlog 相机， 搭载 1/2.75″大底传感器 支持 4K 全场景录制 ，运动防抖画面稳定 据IT之家此前报道，小米 AI 眼镜旗舰新品已于 12 月 3 日在官网开启 1 元预定。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/950.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 06:07</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="1699 → 841 元：华为智能眼镜 2 国补直降，支持 ai 语音助手 + 双耳立体声 + 手势控制 华为智能眼镜 2 于 2023 年上市（至今无系列迭代新款），扬声器镜腿较上代更纤细，配备同向双振膜澎湃单元。 各款售价如下（京东配镜服务低至 1 元）： 无框光学镜 / 飞行员光学镜 / 方形半框光学镜 首发价 1699 元，今日 841 元。 钛空光学镜 / 圆框光学镜 首发价 2299 元，今日 1172 元。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/949.htm" target="_blank" rel="noopener">1699 → 841 元：华为智能眼镜 2 国补直降，支持 AI 语音助手 + 双耳立体声 + 手势控制</a></div>
+      <p class="sum">华为智能眼镜 2 于 2023 年上市（至今无系列迭代新款），扬声器镜腿较上代更纤细，配备同向双振膜澎湃单元。 各款售价如下（京东配镜服务低至 1 元）： 无框光学镜 / 飞行员光学镜 / 方形半框光学镜 首发价 1699 元，今日 841 元。 钛空光学镜 / 圆框光学镜 首发价 2299 元，今日 1172 元。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/949.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 06:07</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="追觅锋行科技苏州公司所持 1300 万元股权被冻结 it之家 12 月 7 日消息，国家企业信用信息公示系统网站显示，追觅锋行科技（苏州）有限公司新增 4 则股权冻结信息，被执行人为该公司，股权所在企业分别为平湖追觅锋行智造有限公司、武汉追觅锋行科技有限公司、平湖追觅锋行贸易有限公司、武汉追觅锋行贸易有限公司。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/934.htm" target="_blank" rel="noopener">追觅锋行科技苏州公司所持 1300 万元股权被冻结</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，国家企业信用信息公示系统网站显示，追觅锋行科技（苏州）有限公司新增 4 则股权冻结信息，被执行人为该公司，股权所在企业分别为平湖追觅锋行智造有限公司、武汉追觅锋行科技有限公司、平湖追觅锋行贸易有限公司、武汉追觅锋行贸易有限公司。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/934.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 04:48</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="openai 下周在韩国开设其首家快闪店，推广 ai 智能体 dots it之家 12 月 7 日消息，据韩联社报道，开发 chatgpt 的 openai 于当地时间周一宣布，下周将在韩国开设旗下第一家快闪店，推广其人工智能智能体 dots。 这家快闪店将于当地时间 12 月 17 日开业，为期四天。这家美国科技企业表示，参观者可以体验这款能够处理日常事务的 ai 智能体，例如规划健身日程、为培养新爱好查找所需器材。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/929.htm" target="_blank" rel="noopener">OpenAI 下周在韩国开设其首家快闪店，推广 AI 智能体 Dots</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，据韩联社报道，开发 ChatGPT 的 OpenAI 于当地时间周一宣布，下周将在韩国开设旗下第一家快闪店，推广其人工智能智能体 Dots。 这家快闪店将于当地时间 12 月 17 日开业，为期四天。这家美国科技企业表示，参观者可以体验这款能够处理日常事务的 AI 智能体，例如规划健身日程、为培养新爱好查找所需器材。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/929.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 04:23</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="奥斯卡影后杨紫琼加盟网易《燕云十六声》，武侠破界连接全球玩家 it之家 12 月 7 日消息，网易自研开放世界武侠游戏《燕云十六声》于 12 月 4 日举办二周年发布会，正式提出“破界”核心概念，公布一系列体验优化与内容更新， 并宣布与奥斯卡影后杨紫琼展开合作 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/868.htm" target="_blank" rel="noopener">奥斯卡影后杨紫琼加盟网易《燕云十六声》，武侠破界连接全球玩家</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，网易自研开放世界武侠游戏《燕云十六声》于 12 月 4 日举办二周年发布会，正式提出“破界”核心概念，公布一系列体验优化与内容更新， 并宣布与奥斯卡影后杨紫琼展开合作 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/868.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 02:18</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="openai 营收增速放缓，软银信用风险飙升至 2009 年以来最高水平 it之家 12 月 7 日消息，据彭博社报道，软银集团的信用风险已飙升至 2009 年以来的最高水平，原因是 openai 的营收增长放缓，市场对这家日本科技投资机构能否收回在人工智能领域的巨额投资再度产生担忧。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/865.htm" target="_blank" rel="noopener">OpenAI 营收增速放缓，软银信用风险飙升至 2009 年以来最高水平</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，据彭博社报道，软银集团的信用风险已飙升至 2009 年以来的最高水平，原因是 OpenAI 的营收增长放缓，市场对这家日本科技投资机构能否收回在人工智能领域的巨额投资再度产生担忧。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/865.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 02:09</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="华为 matepad pro max 等平板 harmonyos 7.0.0.130 新版本详情公布，含 ai 快捷栏、待机屏保等 it之家 12 月 7 日消息，华为 matepad pro max 等平板已于本月初率先推送了鸿蒙 harmonyos 7.0.0.130 版本升级，实装了 ai 快捷栏功能，同时还带来了多屏协同解锁能力。 it之家注意到，华为官方公布了 matepad pro max 系列、matepad pro 12 英寸系列此次版本升级带来的新功能详情及演示。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/840.htm" target="_blank" rel="noopener">华为 MatePad Pro Max 等平板 HarmonyOS 7.0.0.130 新版本详情公布，含 AI 快捷栏、待机屏保等</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，华为 MatePad Pro Max 等平板已于本月初率先推送了鸿蒙 HarmonyOS 7.0.0.130 版本升级，实装了 AI 快捷栏功能，同时还带来了多屏协同解锁能力。 IT之家注意到，华为官方公布了 MatePad Pro Max 系列、MatePad Pro 12 英寸系列此次版本升级带来的新功能详情及演示。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/840.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 01:52</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="爱范儿" data-text="苹果可能没有下一个 iphone 了，但 ai 时代可以有下一个 ios app 时代过去，苹果需要再革命一次 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699109" target="_blank" rel="noopener">苹果可能没有下一个 iPhone 了，但 AI 时代可以有下一个 iOS</a></div>
+      <p class="sum">App 时代过去，苹果需要再革命一次 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ifanr.com/1699109" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-07 04:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="爱范儿" data-text="早报｜曝苹果拟推ai版app store/sk海力士24gb手机内存明年或停产/法拉第未来收到退市认定 · 曝美国考虑限制 ai 加密研究 · google antigravity 周活达 500 万 · 天问二号首次取得小行星样品 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699040" target="_blank" rel="noopener">早报｜曝苹果拟推AI版App Store/SK海力士24GB手机内存明年或停产/法拉第未来收到退市认定</a></div>
+      <p class="sum">· 曝美国考虑限制 AI 加密研究 · Google Antigravity 周活达 500 万 · 天问二号首次取得小行星样品 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ifanr.com/1699040" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-07 00:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="爱范儿" data-text="你的音乐年度报告，怎么越来越有 ai 味了？ 音乐会自己说话 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1698533" target="_blank" rel="noopener">你的音乐年度报告，怎么越来越有 AI 味了？</a></div>
+      <p class="sum">音乐会自己说话 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ifanr.com/1698533" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-06 07:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="vibe-coding startup anything shuts down its ai app builder a year after reaching $100m valuation anything is recommending that its app-building customers migrate to rival replit.">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/" target="_blank" rel="noopener">Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation</a></div>
+      <p class="sum">Anything is recommending that its app-building customers migrate to rival Replit.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-06 21:42</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="snl lampoons the ‘bipartisan whoopass’ of jensen huang’s senate hearing this was probably inevitable.">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/" target="_blank" rel="noopener">SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing</a></div>
+      <p class="sum">This was probably inevitable.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-06 21:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="attorney general todd blanche doesn’t think nvidia committed any crimes the u.s. attorney general appeared on multiple sunday news shows to defend nvidia.">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/" target="_blank" rel="noopener">Attorney General Todd Blanche doesn’t think Nvidia committed any crimes</a></div>
+      <p class="sum">The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-06 20:29</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="pangram ceo says we should ‘not pretend’ its ai detector is ‘infallible’ even pangram ceo max spero thinks that it’s a mistake to treat the startup’s ai detection tool as “infallible.”">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank" rel="noopener">Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</a></div>
+      <p class="sum">Even Pangram CEO Max Spero thinks that it’s a mistake to treat the startup’s AI detection tool as “infallible.”</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-06 16:32</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="用不完的token别浪费！现在可以拿去攻克世纪数学难题了 千禧年七大难题在shoai开启全网直播">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/515631.html" target="_blank" rel="noopener">用不完的Token别浪费！现在可以拿去攻克世纪数学难题了</a></div>
+      <p class="sum">千禧年七大难题在ShoaI开启全网直播</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/515631.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-07 03:47</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="在一起，向未来！总台2026《鸿蒙星光盛典》祝福中国科技“明天会更好” ">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/515577.html" target="_blank" rel="noopener">在一起，向未来！总台2026《鸿蒙星光盛典》祝福中国科技“明天会更好”</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/515577.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-05 16:56</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="youtube is demonetizing ai music youtube is demonetizing ai-generated music across its platforms. the move comes after other streaming platforms including tidal and deezer have taken steps to remove most fully ai-…">
+      <div class="title">🔗 <a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank" rel="noopener">YouTube is demonetizing AI music</a></div>
+      <p class="sum">YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-research" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🔬 研究前沿</h2><span class="sec-badge" style="background:#8b5cf6" data-cat="research" data-total="21">21</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="IT之家" data-text="地瓜机器人 ceo 王丛：芯片累计出货破 1000 万，明年将发三款“旭日 7”系列芯片 it之家 12 月 7 日消息，据新浪科技报道，在今日的 ddc 2026 地瓜机器人开发者大会上，地瓜机器人 ceo 王丛公布了公司过去一年的业务进展，并披露了新一代芯片产品规划。按照计划，地瓜机器人将于明年上半年推出三款旭日 7 系列芯片，分别面向不同类型的机器人及智能硬件应用，最高算力达到 100 tops。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/903.htm" target="_blank" rel="noopener">地瓜机器人 CEO 王丛：芯片累计出货破 1000 万，明年将发三款“旭日 7”系列芯片</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，据新浪科技报道，在今日的 DDC 2026 地瓜机器人开发者大会上，地瓜机器人 CEO 王丛公布了公司过去一年的业务进展，并披露了新一代芯片产品规划。按照计划，地瓜机器人将于明年上半年推出三款旭日 7 系列芯片，分别面向不同类型的机器人及智能硬件应用，最高算力达到 100 TOPS。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/903.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 03:27</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="IT之家" data-text="让 ai 给最近 500 年的数万篇数学论文挑错，谷歌 deepmind 开源 formal papers it之家 12 月 7 日消息，据 x（推特）用户 binkg 发现， 谷歌已经将自 1500 年到 2026 年的约 2 万 4 千篇数学与计算机科学论文用机器进行了形式化验证 。 lean 形式化、文档以及逐篇论文说明均由 ai 系统自主生成，这一成果被谷歌在 12 月 2 日到 4 日之间上传到 github 的 43 个仓库内。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/898.htm" target="_blank" rel="noopener">让 AI 给最近 500 年的数万篇数学论文挑错，谷歌 DeepMind 开源 Formal Papers</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，据 X（推特）用户 Binkg 发现， 谷歌已经将自 1500 年到 2026 年的约 2 万 4 千篇数学与计算机科学论文用机器进行了形式化验证 。 Lean 形式化、文档以及逐篇论文说明均由 AI 系统自主生成，这一成果被谷歌在 12 月 2 日到 4 日之间上传到 Github 的 43 个仓库内。</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/898.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 03:25</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="manifold-weighted neural networks we establish universal approximation for neural networks whose weight matrices take values in matrix manifolds.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07950v1" target="_blank" rel="noopener">Manifold-Weighted Neural Networks</a></div>
+      <p class="sum">We establish universal approximation for neural networks whose weight matrices take values in matrix manifolds.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07950v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:44</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="denoising predictive coding: end-to-end generative world models world models predict how an environment evolves from past observations and actions, a basis for policy learning and planning.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07941v1" target="_blank" rel="noopener">Denoising Predictive Coding: End-to-End Generative World Models</a></div>
+      <p class="sum">World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07941v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="biogait: biomechanically informed spatiotemporal representation for parkinsonian gait assessment automated parkinsonian gait scoring must accommodate differences in patient populations and recording conditions to support assessment across institutions.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07929v1" target="_blank" rel="noopener">BioGait: Biomechanically Informed Spatiotemporal Representation for Parkinsonian Gait Assessment</a></div>
+      <p class="sum">Automated Parkinsonian gait scoring must accommodate differences in patient populations and recording conditions to support assessment across institutions.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07929v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:32</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="sparse autoencoder features causally influence active-site token predictions protein language models (plms) encode rich functional information, yet how this information is organized internally and whether specific features causally drive predictions remain…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07896v1" target="_blank" rel="noopener">Sparse Autoencoder Features Causally Influence Active-Site Token Predictions</a></div>
+      <p class="sum">Protein language models (PLMs) encode rich functional information, yet how this information is organized internally and whether specific features causally drive predictions remain…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07896v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:02</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="context-aware generative imputation for robust 多模态 learning in missing modality scenarios 多模态 models often suffer from missing data modalities due to acquisition costs, privacy constraints, or sensor failures, leading to severe performance degradation.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07894v1" target="_blank" rel="noopener">Context-Aware Generative Imputation for Robust 多模态 Learning in Missing Modality Scenarios</a></div>
+      <p class="sum">多模态 models often suffer from missing data modalities due to acquisition costs, privacy constraints, or sensor failures, leading to severe performance degradation.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07894v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 18:01</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="distributionally robust quantum kernel learning under finite-shot measurements robust visual recognition under distribution shift remains challenging, particularly when learning relies on quantum kernels whose acquisition is computationally expensive and subj…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07891v1" target="_blank" rel="noopener">Distributionally Robust Quantum Kernel Learning under Finite-Shot Measurements</a></div>
+      <p class="sum">Robust visual recognition under distribution shift remains challenging, particularly when learning relies on quantum kernels whose acquisition is computationally expensive and subj…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07891v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:58</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="eidora: the 嵌入 space explorer for collection data eidora is a desktop application for the exploratory visual analysis of collection data and their vector representations.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07877v1" target="_blank" rel="noopener">EIDORA: The 嵌入 Space Explorer for Collection Data</a></div>
+      <p class="sum">EIDORA is a desktop application for the exploratory visual analysis of collection data and their vector representations.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07877v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:51</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="general-purpose language models predict variant effects across molecular systems general-purpose language models are emerging as promising tools for predicting mutational effects.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07874v1" target="_blank" rel="noopener">General-purpose language models predict variant effects across molecular systems</a></div>
+      <p class="sum">General-purpose language models are emerging as promising tools for predicting mutational effects.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07874v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:48</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="pathovera: learning and using visual evidence for generalizable pathology reasoning pathology vision-language models (vlms) can answer diagnostic questions accurately while failing to recognize the visual evidence needed to support their predictions.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07869v1" target="_blank" rel="noopener">PathoVERA: Learning and Using Visual Evidence for Generalizable Pathology Reasoning</a></div>
+      <p class="sum">Pathology vision-language models (VLMs) can answer diagnostic questions accurately while failing to recognize the visual evidence needed to support their predictions.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07869v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:43</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="gender-predict: an open, offline tool for inferring gender from full names, with documented error across 40 countries research on gender inequality often relies on data that record names but not gender, which must then be inferred.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07866v1" target="_blank" rel="noopener">gender-predict: An open, offline tool for inferring gender from full names, with documented error across 40 countries</a></div>
+      <p class="sum">Research on gender inequality often relies on data that record names but not gender, which must then be inferred.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07866v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:42</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="beyond character recognition: a multi-featured handwriting dataset for demographic attribute analysis demographic 推理 from handwriting is a challenging and relatively underexplored research direction that extends beyond conventional character recognition.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07856v1" target="_blank" rel="noopener">Beyond Character Recognition: A Multi-Featured Handwriting Dataset for Demographic Attribute Analysis</a></div>
+      <p class="sum">Demographic 推理 from handwriting is a challenging and relatively underexplored research direction that extends beyond conventional character recognition.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07856v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:35</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="physiobind: 多模态 对齐 and generation of 3d keypoints sequence, imu, emg, and text with explainable ai support 多模态 对齐 and 多模态 generation are two important technologies that are vastly used in the field of artificial intelligence (ai).">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07834v1" target="_blank" rel="noopener">PhysioBind: 多模态 对齐 and Generation of 3D Keypoints Sequence, IMU, EMG, and Text with Explainable AI Support</a></div>
+      <p class="sum">多模态 对齐 and 多模态 generation are two important technologies that are vastly used in the field of Artificial Intelligence (AI).</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07834v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:14</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="misconceptions in cs students&#x27; mental models of ai code completion tools ai code completion tools, such as github copilot, are rapidly becoming an industry standard. computing students are often exposed to these tools by default in modern ides.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07827v1" target="_blank" rel="noopener">Misconceptions in CS Students&#x27; Mental Models of AI Code Completion Tools</a></div>
+      <p class="sum">AI code completion tools, such as GitHub Copilot, are rapidly becoming an industry standard. Computing students are often exposed to these tools by default in modern IDEs.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07827v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:12</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="operon-aware graph models for bacterial stress dynamics, epistasis, and cross-species benchmarking forecasting how bacteria remodel gene expression across unseen environments and newly se- quenced genomes remains difficult because prokaryotic regulation couples local promoter se…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07818v1" target="_blank" rel="noopener">Operon-aware graph models for bacterial stress dynamics, epistasis, and cross-species benchmarking</a></div>
+      <p class="sum">Forecasting how bacteria remodel gene expression across unseen environments and newly se- quenced genomes remains difficult because prokaryotic regulation couples local promoter se…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07818v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="feynman-0 flash: first steps toward scalable rl on science tasks reinforcement learning (rl) is widely used to train coding and terminal agents. in science, however, published rl work mostly trains on single-turn questions, or trains agents on o…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07814v1" target="_blank" rel="noopener">Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks</a></div>
+      <p class="sum">Reinforcement learning (RL) is widely used to train coding and terminal agents. In science, however, published RL work mostly trains on single-turn questions, or trains agents on o…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07814v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 17:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="verifiable task lifecycles for autonomous economic agents using distributed ledgers autonomous agents select services and perform economic actions within delegated tasks. existing protocols support individual payments and service calls, but do not by themselves en…">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07806v1" target="_blank" rel="noopener">Verifiable Task Lifecycles for Autonomous Economic Agents Using Distributed Ledgers</a></div>
+      <p class="sum">Autonomous agents select services and perform economic actions within delegated tasks. Existing protocols support individual payments and service calls, but do not by themselves en…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07806v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:55</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="haarsae: a concept is a neighbourhood, not an atom sparse autoencoders (saes) report which dictionary atoms are active as a flat list of indices.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07792v1" target="_blank" rel="noopener">HaarSAE: A Concept Is a Neighbourhood, Not an Atom</a></div>
+      <p class="sum">Sparse autoencoders (SAEs) report which dictionary atoms are active as a flat list of indices.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07792v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:47</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="cross-source disagreement in u.s. news is concentrated in a minority of matched claims news sources covering the same events often diverge in the claims they report. existing measures summarize this divergence with a single score per news source.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07784v1" target="_blank" rel="noopener">Cross-Source Disagreement in U.S. News Is Concentrated in a Minority of Matched Claims</a></div>
+      <p class="sum">News sources covering the same events often diverge in the claims they report. Existing measures summarize this divergence with a single score per news source.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07784v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:44</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="when ai agents fall short: evaluating computer-use agents for nonvisual interaction existing evaluations of computer-use agents (cuas) largely rely on predefined 基准测试 tasks and end-to-end success metrics, offering limited insight into everyday use.">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.07780v1" target="_blank" rel="noopener">When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction</a></div>
+      <p class="sum">Existing evaluations of computer-use agents (CUAs) largely rely on predefined 基准测试 tasks and end-to-end success metrics, offering limited insight into everyday use.</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.07780v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-04 16:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-policy" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>⚖️ 政策与安全</h2><span class="sec-badge" style="background:#ef4444" data-cat="policy" data-total="2">2</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#ef4444" data-cat="policy" data-src="IT之家" data-text="因担心 ai 破解风险，《富爸爸穷爸爸》作者清崎清仓全部加密货币 it之家 12 月 7 日消息，《富爸爸穷爸爸》的作者罗伯特 · 清崎（robert kiyosaki）表示，他已经卖掉了手里所有加密货币。就在 16 天前，他还告诉粉丝，自己正等着逢低加仓比特币（btc）。他称，促使他做出这个决定的，是一则有关人工智能可能攻破加密货币的风险警示。 清崎当初喊出买入口号时，比特币价格略高于 6 万美元。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/951.htm" target="_blank" rel="noopener">因担心 AI 破解风险，《富爸爸穷爸爸》作者清崎清仓全部加密货币</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，《富爸爸穷爸爸》的作者罗伯特 · 清崎（Robert Kiyosaki）表示，他已经卖掉了手里所有加密货币。就在 16 天前，他还告诉粉丝，自己正等着逢低加仓比特币（BTC）。他称，促使他做出这个决定的，是一则有关人工智能可能攻破加密货币的风险警示。 清崎当初喊出买入口号时，比特币价格略高于 6 万美元。</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>比 特币价格略 高</div>
+      <div class="meta">
+        <span class="tag" style="background:#ef4444">⚖️ 政策与安全</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/951.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 06:11</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#ef4444" data-cat="policy" data-src="IT之家" data-text="fbi 警告 ai 网络攻击加速蔓延，敦促机构启用自动化响应 it之家 12 月 7 日消息，美国联邦调查局（fbi）称，越来越多网络攻击借助人工智能实现攻击流程自动化，该局因此敦促各类机构同样采用自动化方式开展事件响应工作。 it之家注意到，在当地时间 12 月 5 日最新发布的公共安全公告中，美国联邦调查局介绍，网络犯罪分子正在持续调整攻击战术、手段和流程，利用人工智能实施恶意活动。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/037/872.htm" target="_blank" rel="noopener">FBI 警告 AI 网络攻击加速蔓延，敦促机构启用自动化响应</a></div>
+      <p class="sum">IT之家 12 月 7 日消息，美国联邦调查局（FBI）称，越来越多网络攻击借助人工智能实现攻击流程自动化，该局因此敦促各类机构同样采用自动化方式开展事件响应工作。 IT之家注意到，在当地时间 12 月 5 日最新发布的公共安全公告中，美国联邦调查局介绍，网络犯罪分子正在持续调整攻击战术、手段和流程，利用人工智能实施恶意活动。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#ef4444">⚖️ 政策与安全</span>
+        <a class="srclink" href="https://www.ithome.com/1/037/872.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-07 02:28</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div></div></section><p class="note" id="no-res" hidden style="text-align:center;padding:34px 0">🫙 没有匹配的条目——试试更换信源或关键词</p>
+<footer><div class="container"><hr>
+<p style="color:#ef4444">⚠️ 数据源异常（连续失败），已自动容错：AI Hot 每日精选(104天：页面结构变化：未找到 initialItems), Reddit 免费线报(26天：429 Client Error: Too Many Requests for url: https://www.red), Hacker News (高赞 AI)(5天：502 Server Error: Bad Gateway for url: https://hnrss.org/new)</p>
+<p>报告生成时间：2026-12-07 06:46 ｜ 数据库累计收录 8833 条</p>
+<p>来源分布：arXiv(40)、IT之家(18)、HuggingFace(8)、量子位(5)、TechCrunch AI(4)、爱范儿(3)、The Verge AI(2)</p>
+<p>本报告由 AI 项目信息收集平台自动抓取公开数据源生成，内容版权归原作者所有。</p>
+<p><a href="weekly.html">📊 查看近 7 天周报</a> ｜ <a href="index.html">← 返回历史报告列表</a></p>
+</div></footer>
+
+<script>
+(function () {
+  // 板块折叠：点击标题在展开/折叠间切换
+  document.querySelectorAll("[data-sec] .sec-head").forEach(function (h) {
+    h.addEventListener("click", function () {
+      var sec = h.closest("section");
+      if (sec) sec.classList.toggle("collapsed");
+    });
+  });
+  // 点导航 chip 时展开对应分类；若正有热词/搜索/信源筛选，则一并清空，
+  // 避免某分类被筛选隐藏后「点不开」
+  document.querySelectorAll('nav.cats a.chip[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      src = ""; q = ""; kw = "";
+      var sel = document.getElementById("srcsel"); if (sel) sel.value = "";
+      var qbox = document.getElementById("q"); if (qbox) qbox.value = "";
+      document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+      var id = a.getAttribute("href").slice(1);
+      var sec = document.getElementById(id);
+      if (sec) {
+        sec.classList.toggle("collapsed");            // 点击类目按钮折叠/展开
+        if (!sec.classList.contains("collapsed")) {
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      apply();
+    });
+  });
+
+  var src = "";   // 选中的信源，空 = 全部
+  var q = "";     // 搜索关键词（小写）
+  var kw = "";    // 今日热词筛选（小写）
+  // 规范化：与后端热词计数同一套规则（去空格/连字符/标点，保留字母数字与中文），
+  // 让 "Claude5" 也能命中卡片里的 "Claude 5"，且热词条数 = 实际筛出卡片数
+  function _norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9一-鿿]/g, ""); }
+  function matches(c) {
+    if (src && c.getAttribute("data-src") !== src) return false;
+    var raw = (c.getAttribute("data-text") || "");
+    if (q) {
+      var nq = _norm(q), ntq = _norm(raw);
+      if (nq && ntq.indexOf(nq) === -1) return false;
+    }
+    if (kw) {
+      var nk = _norm(kw), ntk = _norm(raw);
+      if (nk && ntk.indexOf(nk) === -1) return false;
+    }
+    return true;
+  }
+  function apply() {
+    var filtering = !!(src || q || kw);
+    var n = 0, firstVisible = null;
+    var catCounts = {};   // 各分类「筛选后命中数」
+    document.querySelectorAll(".card[data-src]").forEach(function (c) {
+      var ok = matches(c);
+      if (!ok) {
+        c.style.display = "none";
+        return;
+      }
+      if (filtering) {
+        // 筛选命中：真正移除 .beyond（空 inline display 无法覆盖 CSS 的
+        // .card.beyond{display:none}），隐藏卡片才能显现
+        c.classList.remove("beyond");
+        c.style.display = "";
+      } else if (c.hasAttribute("data-beyond")) {
+        // 无筛选：恢复「加载更多」之前的隐藏状态
+        c.classList.add("beyond");
+        c.style.display = "none";
+      } else {
+        c.style.display = "";
+      }
+      n++; if (!firstVisible) firstVisible = c;
+      var cat = c.getAttribute("data-cat");
+      if (cat) catCounts[cat] = (catCounts[cat] || 0) + 1;
+    });
+    // 更新分类数字：导航 chip 与板块徽标显示「筛选后命中数」，其求和 = 热词 ×N；
+    // 无筛选时恢复各分类总数。导航 chip 命中为 0 时隐藏，避免干扰。
+    document.querySelectorAll("[data-cat][data-total]").forEach(function (el) {
+      var cat = el.getAttribute("data-cat");
+      var total = el.getAttribute("data-total") || "0";
+      var span = el.querySelector(".n") || el;
+      if (filtering) {
+        var v = catCounts[cat] || 0;
+        if (el.classList.contains("chip")) el.style.display = v ? "" : "none";
+        span.textContent = v;
+      } else {
+        if (el.classList.contains("chip")) el.style.display = "";
+        span.textContent = total;
+      }
+    });
+    // 没有可见卡片的分类板块整体隐藏
+    document.querySelectorAll("[data-sec]").forEach(function (sec) {
+      var cards = sec.querySelectorAll(".card[data-src]");
+      var any = Array.prototype.some.call(cards, function (c) {
+        return c.style.display !== "none";
+      });
+      sec.style.display = any ? "" : "none";
+    });
+    var nr = document.getElementById("no-res");
+    if (nr) nr.hidden = n > 0;
+    var cnt = document.getElementById("match-cnt");
+    if (cnt) cnt.textContent = (src || q || kw) ? ("匹配 " + n + " 条") : "";
+    // 筛选后把视口移到第一条命中结果：避免当前板块被隐藏后「以为没筛选」
+    if (filtering && firstVisible) {
+      var r = firstVisible.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.top < 0 || r.top > vh) {
+        firstVisible.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+  // 「加载更多」：展开该板块超出封顶、默认隐藏的卡片（移除 beyond 类与标记，永久展开）
+  document.querySelectorAll(".more-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sec = document.getElementById(btn.getAttribute("data-sec"));
+      if (sec) sec.querySelectorAll(".card.beyond").forEach(function (c) {
+        c.classList.remove("beyond");
+        c.removeAttribute("data-beyond");
+        c.style.display = "";
+      });
+      btn.style.display = "none";
+    });
+  });
+  var sel = document.getElementById("srcsel");
+  if (sel) sel.addEventListener("change", function () {
+    src = sel.value;
+    apply();
+  });
+  var qbox = document.getElementById("q");
+  if (qbox) qbox.addEventListener("input", function () {
+    q = qbox.value.trim().toLowerCase();
+    kw = "";                                   // 手动搜索时清除热词高亮
+    document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+    apply();
+  });
+  // 点击「今日热词」：筛选包含该词的条目，再次点击取消
+  document.querySelectorAll(".chip.kw").forEach(function (chip) {
+    chip.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chip.click(); }
+    });
+    chip.addEventListener("click", function () {
+      var k = (chip.getAttribute("data-kw") || "").toLowerCase();
+      if (!k) return;
+      if (kw === k) {
+        kw = "";
+        chip.classList.remove("active");
+      } else {
+        kw = k;
+        document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+      }
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+
+</body>
+</html>
