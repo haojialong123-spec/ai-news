@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<title>AI 每日精选 · 2026-12-09</title>
+<style>
+:root {
+  --bg: #f3f5f9; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+  --border: #e5e7eb; --link: #1d4ed8; --chip-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420; --card: #171e2e; --text: #e5e7eb; --muted: #9ca3af;
+    --border: #2a3447; --link: #8ab4ff; --chip-bg: #171e2e;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.65; padding-bottom: 60px;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- 头部 ---------- */
+.hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 120%);
+  color: #fff; padding: 44px 0 36px; margin-bottom: 18px;
+}
+.hero h1 { font-size: 30px; letter-spacing: .5px; }
+.hero .sub { opacity: .92; margin-top: 6px; font-size: 15px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.stat-chip {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 10px; padding: 8px 16px; backdrop-filter: blur(4px);
+}
+.stat-chip b { font-size: 19px; margin-right: 6px; }
+.stat-chip span { font-size: 13px; opacity: .9; }
+
+/* ---------- 分类导航 ---------- */
+nav.cats {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+/* 分类 chip 行与筛选工具条各占一行（避免工具条遮挡分类 chip）；
+   工具条整体靠右，窄屏自动换行 */
+.chips { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 4px; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }   /* 今日热词：换行完整显示，不被裁切 */
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--chip-bg); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--text);
+  white-space: nowrap; flex-shrink: 0;
+}
+.chip:hover { text-decoration: none; border-color: #6366f1; }
+.chip .n { color: var(--muted); font-size: 12px; }
+.chip.kw { cursor: pointer; }
+.chip.kw:hover { border-color: #6366f1; color: #6366f1; }
+.chip.kw.active { background: #6366f1; border-color: #6366f1; color: #fff; }
+.chip.kw.active .n { color: #fff; }
+
+/* ---------- 板块 ---------- */
+section { margin-top: 34px; scroll-margin-top: 130px; }
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; user-select: none; }
+.sec-head h2 { font-size: 21px; transition: color .15s ease; }
+.sec-head:hover h2 { color: var(--link); }
+.sec-head .toggle { font-size: 13px; color: var(--muted); transition: transform .15s ease; flex: none; }
+section.collapsed .sec-head .toggle { transform: rotate(-90deg); }
+section.collapsed .sec-head { margin-bottom: 0; }
+section.collapsed > .container > *:not(.sec-head) { display: none; }
+.sec-badge {
+  font-size: 12.5px; color: #fff; border-radius: 999px; padding: 2px 11px;
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 10px; transition: box-shadow .15s ease, transform .15s ease;
+}
+.card:hover { box-shadow: 0 6px 22px rgba(30,41,59,.12); transform: translateY(-1px); }
+/* 超出封顶、默认隐藏的卡片：点「加载更多」移除 .beyond 后展开 */
+.card.beyond { display: none; }
+.more-btn {
+  display: block; margin: 6px auto 14px; padding: 8px 18px; cursor: pointer;
+  font-size: 13.5px; color: var(--link); background: var(--chip-bg);
+  border: 1px solid var(--border); border-radius: 20px;
+}
+.more-btn:hover { border-color: var(--link); }
+.card .title { font-size: 16.5px; font-weight: 600; }
+.card .title a { color: var(--text); }
+.card .title a:hover { color: var(--link); }
+.card p.sum { color: var(--muted); font-size: 14px; margin-top: 6px; }
+/* 亮点面板：一句话说明模型/智能体优势（不复述下载数，避免与 meta 重复） */
+.hl-box { margin: 9px 0 2px; font-size: 13px; line-height: 1.6; color: var(--text);
+          background: var(--bg); border: 1px solid var(--border);
+          border-left: 3px solid var(--cat, var(--link));
+          border-radius: 8px; padding: 6px 12px; }
+.hl-box .hl-tag { color: var(--cat, var(--link)); font-weight: 700; margin-right: 7px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px;
+        font-size: 12.5px; color: var(--muted); }
+.tag { color: #fff; border-radius: 6px; padding: 1px 9px; font-size: 12px; }
+.score-wrap { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.bar { width: 64px; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px;
+         background: linear-gradient(90deg,#f97316,#ef4444); }
+.score-num { color: #ef4444; font-weight: 700; }
+
+/* ---------- 精选区 ---------- */
+.top-item { display: flex; gap: 16px; }
+.rank {
+  flex: none; width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: #fff;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+.rank.r2 { background: linear-gradient(135deg, #64748b, #94a3b8); }
+.rank.r3 { background: linear-gradient(135deg, #b45309, #d97706); }
+
+.note { color: var(--muted); font-size: 12.5px; margin: 4px 0 10px 2px; }
+footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 12.5px; }
+footer hr { border: none; border-top: 1px solid var(--border); margin-bottom: 14px; }
+
+/* ---------- 报告索引页 ---------- */
+.index-card { background: var(--card); border: 1px solid var(--border);
+              border-radius: 12px; padding: 14px 20px; margin-bottom: 10px;
+              display: flex; justify-content: space-between; align-items: center; }
+
+/* ---------- 今日综述 / 热词 ---------- */
+.brief-card { border-left: 4px solid #7c3aed; }
+.brief-card p.body { margin-top: 10px; font-size: 14.5px; }
+
+/* ---------- 相关报道折叠块 ---------- */
+details.rel { margin-top: 8px; font-size: 13px; color: var(--muted); }
+details.rel summary { cursor: pointer; user-select: none; }
+details.rel ul { margin: 6px 0 2px 18px; }
+details.rel li { margin-bottom: 4px; list-style: disc; }
+
+.meta .gain { color: #f59e0b; font-weight: 600; }
+.srclink { color: var(--muted); text-decoration: none; }
+.srclink:hover { color: var(--link); text-decoration: underline; }
+
+/* ---------- 工具栏：信源下拉筛选 / 关键词搜索 ---------- */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 10px; padding: 8px 0 4px; flex: 0 0 100%; }
+.sel, .qbox { flex: none; border: 1px solid var(--border); border-radius: 10px;
+        background: var(--chip-bg); color: var(--text); padding: 6px 10px; font-size: 13px;
+        font-family: inherit; outline: none; max-width: 240px; }
+.qbox { width: 224px; flex: 1 1 224px; }
+.sel:focus, .qbox:focus { border-color: #6366f1; }
+#match-cnt { color: var(--muted); font-size: 12.5px; flex: none; }
+
+/* ---------- 周报 ---------- */
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 130px;
+        padding: 10px 4px 0; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center;
+           gap: 6px; height: 100%; justify-content: flex-end; }
+.bar-col i { display: block; width: 70%; max-width: 46px;
+             background: linear-gradient(180deg,#6366f1,#8b5cf6);
+             border-radius: 6px 6px 0 0; }
+.bar-col .lbl { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.bar-col b { font-size: 12px; }
+.wrow { display: flex; align-items: center; gap: 12px; padding: 9px 4px;
+        border-bottom: 1px solid var(--border); font-size: 14px; }
+.wrow:last-child { border-bottom: none; }
+.wrow .rk { width: 26px; text-align: center; font-weight: 700;
+            color: var(--muted); flex: none; }
+.wrow .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+           white-space: nowrap; }
+.wrow .sc { flex: none; color: #ef4444; font-weight: 700; font-size: 13px; }
+
+/* ---------- 美化 1：卡片分类色条 + 悬浮高亮 ---------- */
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px;
+  border-radius: 0 4px 4px 0; background: var(--cat, var(--border)); opacity: .8;
+  transition: opacity .15s ease, box-shadow .15s ease;
+}
+.card:hover { border-color: var(--cat, var(--border)); }
+.card:hover::before { opacity: 1; box-shadow: 0 0 10px var(--cat, var(--border)); }
+
+/* ---------- 美化 6：渐变标题 ---------- */
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #dbeafe 52%, #fbcfe8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- 美化 5：空状态 ---------- */
+#no-res {
+  margin: 26px auto; max-width: 540px;
+  background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
+}
+
+/* ---------- 美化 4：热词词云悬浮 ---------- */
+.chip.kw:hover { transform: translateY(-1px); }
+.chip.kw:focus-visible { outline-offset: 3px; }
+
+/* ---------- 美化 7：响应式 + 无障碍 ---------- */
+:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 640px) {
+  .hero { padding: 30px 0 24px; }
+  .hero h1 { font-size: 22px; }
+  .card { padding: 12px 14px; }
+  .sec-head h2 { font-size: 18px; }
+  .toolbar { gap: 6px 8px; }
+  .sel { flex: 1 1 auto; }
+  .qbox { width: 100%; flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+  <div class="hero"><div class="container">
+    <h1>🛰️ AI 项目情报站 · 每日精选</h1>
+    <div class="sub">2026-12-09 星期三 ｜ 自动抓取国内外大模型与 AI 项目动态</div>
+    <div class="stats">
+      <div class="stat-chip"><b>72</b><span>今日收录</span></div>
+      <div class="stat-chip"><b>8</b><span>涉及分类</span></div>
+      <div class="stat-chip"><b>7</b><span>数据源</span></div>
+      <div class="stat-chip"><b>8</b><span>今日精选</span></div>
+      <div class="stat-chip"><b>1</b><span>合并重复事件</span></div>
+    </div>
+  </div></div><nav class="cats"><div class="container"><div class="chips wrap"><a class="chip" href="#cat-foundation" data-cat="foundation" data-total="17">🧠 大模型发布 <span class="n">17</span></a><a class="chip" href="#cat-multimodal" data-cat="multimodal" data-total="1">🎨 多模态生成 <span class="n">1</span></a><a class="chip" href="#cat-agents" data-cat="agents" data-total="11">🤖 智能体与应用 <span class="n">11</span></a><a class="chip" href="#cat-freebie" data-cat="freebie" data-total="1">🎁 限时免费 <span class="n">1</span></a><a class="chip" href="#cat-opensource" data-cat="opensource" data-total="9">🛠️ 开源项目与工具 <span class="n">9</span></a><a class="chip" href="#cat-industry" data-cat="industry" data-total="28">📈 行业动态 <span class="n">28</span></a><a class="chip" href="#cat-research" data-cat="research" data-total="3">🔬 研究前沿 <span class="n">3</span></a><a class="chip" href="#cat-policy" data-cat="policy" data-total="2">⚖️ 政策与安全 <span class="n">2</span></a></div>
+<div class="toolbar">
+  <select id="srcsel" class="sel" title="按信源筛选"><option value="">📡 全部信源</option><option value="IT之家">IT之家（20）</option><option value="TechCrunch AI">TechCrunch AI（16）</option><option value="GitHub">GitHub（9）</option><option value="The Verge AI">The Verge AI（8）</option><option value="HuggingFace">HuggingFace（7）</option><option value="量子位">量子位（7）</option><option value="爱范儿">爱范儿（5）</option></select>
+  <input id="q" class="qbox" type="search" placeholder="🔍 搜索标题 / 摘要">
+  <span id="match-cnt"></span>
+</div></div></nav>
+  <section id="hotwords"><div class="container">
+    <div class="sec-head"><span class="toggle">▾</span><h2>🔥 今日热词</h2><div class="sec-line"></div></div>
+    <div class="chips wrap"><span class="chip kw" data-kw="小米" tabindex="0" role="button" aria-label="筛选包含 小米 的条目" title="点击筛选包含「小米」的条目">小米 <span class="n">×3</span></span><span class="chip kw" data-kw="Grok" tabindex="0" role="button" aria-label="筛选包含 Grok 的条目" title="点击筛选包含「Grok」的条目">Grok <span class="n">×2</span></span><span class="chip kw" data-kw="Qwen4-35B-A3B-Basalt" tabindex="0" role="button" aria-label="筛选包含 Qwen4-35B-A3B-Basalt 的条目" title="点击筛选包含「Qwen4-35B-A3B-Basalt」的条目">Qwen4-35B-A3B-Basalt <span class="n">×1</span></span></div>
+  </div></section><section id="top" data-sec><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🔥 今日精选 TOP8</h2><div class="sec-line"></div></div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="jesdga/qwen4-35b-a3b-basalt 近30天下载 2,322,382 · 👍 408">
+        <div class="top-item">
+          <div class="rank">1</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt" target="_blank" rel="noopener">jesdga/Qwen4-35B-A3B-Basalt</a></div>
+            
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 232.2w 近30天 · 👍 408</span>
+              <span class="score-wrap"><span class="bar"><i style="width:87%"></i></span><span class="score-num">87</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="HuggingFace" data-text="syzygyresearch/majorana-1 任务类型: 图文到文本 · 近30天下载 236 · 👍 166zh-cnzh-cn">
+        <div class="top-item">
+          <div class="rank r2">2</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/SyzygyResearch/Majorana-1" target="_blank" rel="noopener">SyzygyResearch/Majorana-1</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+              <a class="srclink" href="https://huggingface.co/SyzygyResearch/Majorana-1" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 236 近30天 · 👍 166</span>
+              <span class="score-wrap"><span class="bar"><i style="width:59%"></i></span><span class="score-num">59</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="sergiogmn/qwen4-35b-a3b-cyber-gguf 任务类型: 图文到文本 · 近30天下载 249 · 👍 124zh-cnzh-cn">
+        <div class="top-item">
+          <div class="rank r3">3</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF" target="_blank" rel="noopener">sergiogmn/Qwen4-35B-A3B-Cyber-GGUF</a></div>
+            <p class="sum">任务类型: 图文到文本</p>
+            <div class="hl-box"><span class="hl-tag">💡 优势</span>35B 参数，图文多模态理解</div>
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 249 近30天 · 👍 124</span>
+              <span class="score-wrap"><span class="bar"><i style="width:58%"></i></span><span class="score-num">58</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="GitHub" data-text="erkamyaman/sleepytoken 在您睡觉时花费剩余的 ai 代币，将笔记中的想法转化为项目。en">
+        <div class="top-item">
+          <div class="rank r3">4</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener">erkamyaman/sleepytoken</a></div>
+            <p class="sum">在您睡觉时花费剩余的 AI 代币，将笔记中的想法转化为项目。en</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+              <a class="srclink" href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 358</span>
+              <span class="score-wrap"><span class="bar"><i style="width:56%"></i></span><span class="score-num">56</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#64748b" data-cat="industry" data-src="GitHub" data-text="keirioriawy1989/freelane 为开发人员提供的免费 ai api：一个 openai 兼容端点背后的 13 个顶级模型。直接在 powershell 中聊天或通过一个命令为每个模型设置 opencode。en">
+        <div class="top-item">
+          <div class="rank r3">5</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/keirioriawy1989/freelane" target="_blank" rel="noopener">keirioriawy1989/freelane</a></div>
+            <p class="sum">为开发人员提供的免费 AI API：一个 OpenAI 兼容端点背后的 13 个顶级模型。直接在 PowerShell 中聊天或通过一个命令为每个模型设置 OpenCode。en</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#64748b">📈 行业动态</span>
+              <a class="srclink" href="https://github.com/keirioriawy1989/freelane" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 176</span>
+              <span class="score-wrap"><span class="bar"><i style="width:48%"></i></span><span class="score-num">48</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="GitHub" data-text="mingzi206-gh/gembridge 通过 https 将云 ai 客户端（gemini web、claude web）桥接到本地存储库。本机远程 mcp (/mcp + oauth 2.1)、本地 mcp 集线器、环回控制台和 2 个 python 依赖项中的自动检查点。运行 uvx gembridge up。enzh-cn">
+        <div class="top-item">
+          <div class="rank r3">6</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/mingzi206-gh/GemBridge" target="_blank" rel="noopener">mingzi206-gh/GemBridge</a></div>
+            <p class="sum">通过 HTTPS 将云 AI 客户端（Gemini Web、Claude Web）桥接到本地存储库。本机远程 MCP (/mcp + OAuth 2.1)、本地 MCP 集线器、环回控制台和 2 个 Python 依赖项中的自动检查点。运行 uvx gembridge up。enzh-CN</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://github.com/mingzi206-gh/GemBridge" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 177</span>
+              <span class="score-wrap"><span class="bar"><i style="width:48%"></i></span><span class="score-num">48</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#10b981" data-cat="agents" data-src="GitHub" data-text="luban-agents/luban luban · 具身智能体框架 / composable embodied agents with observable closed-loop execution.zh-cnzh-cn">
+        <div class="top-item">
+          <div class="rank r3">7</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/Luban-Agents/Luban" target="_blank" rel="noopener">Luban-Agents/Luban</a></div>
+            <p class="sum">Luban · 具身智能体框架 / Composable embodied agents with observable closed-loop execution.zh-CNzh-CN</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+              <a class="srclink" href="https://github.com/Luban-Agents/Luban" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 109</span>
+              <span class="score-wrap"><span class="bar"><i style="width:46%"></i></span><span class="score-num">46</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#10b981" data-cat="agents" data-src="GitHub" data-text="michaelheina/threejs-cinematic-skill-for-agents 给 ai 代理一张图片，获得实时电影 three.js 场景。 claude、codex 和其他编码代理的开放技能 + 完整的 64 秒预告片示例。en">
+        <div class="top-item">
+          <div class="rank r3">8</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/michaelheina/threejs-cinematic-skill-for-agents" target="_blank" rel="noopener">michaelheina/threejs-cinematic-skill-for-agents</a></div>
+            <p class="sum">给 AI 代理一张图片，获得实时电影 Three.js 场景。 Claude、Codex 和其他编码代理的开放技能 + 完整的 64 秒预告片示例。en</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+              <a class="srclink" href="https://github.com/michaelheina/threejs-cinematic-skill-for-agents" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 175</span>
+              <span class="score-wrap"><span class="bar"><i style="width:45%"></i></span><span class="score-num">45</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div></div></section><section id="cat-foundation" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🧠 大模型发布</h2><span class="sec-badge" style="background:#6366f1" data-cat="foundation" data-total="14">14</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="weightspacelabs/theta-3b 任务类型: other · 👍 125">
+      <div class="title">🔗 <a href="https://huggingface.co/weightspacelabs/theta-3B" target="_blank" rel="noopener">weightspacelabs/theta-3B</a></div>
+      <p class="sum">任务类型: other · 👍 125</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>3B 参数</div>
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://huggingface.co/weightspacelabs/theta-3B" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 12-04 10:21</span>
+        <span>👍 125</span>
+        <span class="score-wrap"><span class="bar"><i style="width:39%"></i></span><span class="score-num">39</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="alesha-pro/moe-blogpost-ru space 在线应用（可直接体验） · 👍 56">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru" target="_blank" rel="noopener">alesha-pro/moe-blogpost-ru</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 56</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://huggingface.co/spaces/alesha-pro/moe-blogpost-ru" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 12-07 19:06</span>
+        <span>👍 56</span>
+        <span class="score-wrap"><span class="bar"><i style="width:36%"></i></span><span class="score-num">36</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="银河通用王鹤：2028 年具身智能将迎来“chatgpt 时刻” it之家 12 月 9 日消息，据新浪科技今天报道，银河通用机器人生态大会今日在京举办，银河通用创始人兼 cto 王鹤在与新浪科技等媒体的交流中表示， 2028 年具身智能将迎来属于自己的“chatgpt 时刻” 。 it之家从原报道获悉，王鹤表示，届时银河通用人形机器人的自主部署量将达到 1 万台，到 2030 年这一数字有望升至几十万台。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/352.htm" target="_blank" rel="noopener">银河通用王鹤：2028 年具身智能将迎来“ChatGPT 时刻”</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，据新浪科技今天报道，银河通用机器人生态大会今日在京举办，银河通用创始人兼 CTO 王鹤在与新浪科技等媒体的交流中表示， 2028 年具身智能将迎来属于自己的“ChatGPT 时刻” 。 IT之家从原报道获悉，王鹤表示，届时银河通用人形机器人的自主部署量将达到 1 万台，到 2030 年这一数字有望升至几十万台。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/352.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 09:45</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="中国 ai 模型加速抢占编程市场：openrouter 开源模型份额反超闭源模型，openai、anthropic 降价应对竞争 12 月 9 日，据《华尔街日报》报道，随着企业和开发者增加对中国开放模型的使用，openai 和 anthropic 正面临用户需求被分流的压力。尽管两家公司的业务仍在增长，但其模型在 openrouter 平台上的 token 使用份额已经下降。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/226.htm" target="_blank" rel="noopener">中国 AI 模型加速抢占编程市场：OpenRouter 开源模型份额反超闭源模型，OpenAI、Anthropic 降价应对竞争</a></div>
+      <p class="sum">12 月 9 日，据《华尔街日报》报道，随着企业和开发者增加对中国开放模型的使用，OpenAI 和 Anthropic 正面临用户需求被分流的压力。尽管两家公司的业务仍在增长，但其模型在 OpenRouter 平台上的 Token 使用份额已经下降。</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源可商用</div>
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/226.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:54</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="雷军晒小米 18 标准版徕卡 2 亿大底潜望长焦镜头模组，称长焦影像迎来史诗级加强 it之家 12 月 9 日消息，小米创办人、董事长兼 ceo 雷军今日晒出了小米 18 标准版的徕卡 2 亿大底潜望长焦镜头模组实拍图， 并与前代 15 和 14 机型的长焦镜头进行了对比 。 雷军表示，小米旗舰手机标准版，影像能力大升级。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/174.htm" target="_blank" rel="noopener">雷军晒小米 18 标准版徕卡 2 亿大底潜望长焦镜头模组，称长焦影像迎来史诗级加强</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，小米创办人、董事长兼 CEO 雷军今日晒出了小米 18 标准版的徕卡 2 亿大底潜望长焦镜头模组实拍图， 并与前代 15 和 14 机型的长焦镜头进行了对比 。 雷军表示，小米旗舰手机标准版，影像能力大升级。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/174.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:36</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="腾讯混元发布智能拓扑模型 hy3d polygen 3.0，一键直出美术级低模 it之家 12 月 9 日消息，腾讯混元 3d 今日发布智能拓扑模型 hy3d polygen 3.0 ，旗舰版与快速版（hy3d polygen 3.0 flash）同步上线，最快 15 秒即可生成高质量的原生四边面中低模。 官方推荐先用 polygen 3.0 flash 快速跑出多套方案、敲定方向，再用旗舰版生成终版资产。 polygen 3.0（旗舰）： 全面释放 4k 精度与 6 万面上限，适合细查复杂造型的局部结构与布线，30s 交付终版资产。 polygen 3.0 flash： 最快 15 秒完成低模拓扑，适合快速试方案、一次产出多版造型。 据介绍，新版模型 支持多模态输入 ，无论从一张图片出发，还是从一个高模出发，都能一键完成。 polygen 3.0 已经同步上线腾讯游戏旗下专业资产生成平台 lap、腾讯 ai 创意智能体 miora、专业影视 ai 创作平台 workzh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/165.htm" target="_blank" rel="noopener">腾讯混元发布智能拓扑模型 Hy3D PolyGen 3.0，一键直出美术级低模</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，腾讯混元 3D 今日发布智能拓扑模型 Hy3D PolyGen 3.0 ，旗舰版与快速版（Hy3D PolyGen 3.0 flash）同步上线，最快 15 秒即可生成高质量的原生四边面中低模。 官方推荐先用 PolyGen 3.0 flash 快速跑出多套方案、敲定方向，再用旗舰版生成终版资产。 PolyGen 3.0（旗舰）： 全面释放 4K 精度与 6 万面上限，适合细查复杂造型的局部结构与布线，30s 交付终版资产。 PolyGen 3.0 flash： 最快 15 秒完成低模拓扑，适合快速试方案、一次产出多版造型。 据介绍，新版模型 支持多模态输入 ，无论从一张图片出发，还是从一个高模出发，都能一键完成。 PolyGen 3.0 已经同步上线腾讯游戏旗下专业资产生成平台 LAP、腾讯 AI 创意智能体 Miora、专业影视 AI 创作平台 Workzh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/165.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:17</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="暴涨 500%！2026 年 linux 内核安全修复创纪录，首席维护者称“今年太难熬了” it之家 12 月 9 日消息，linux 内核首席维护者 greg kroah-hartman 昨日（12 月 8 日）在论坛发帖，分享了一张计划在日本开源峰会（oss japan）演讲用的幻灯片， 公布了一组 2026 年内核开发的统计数据。 it之家附上相关截图如下： 数据显示，今年 linux 内核被接受的代码变更增加约 40%，bug 修复数量增长 200%，安全修复数量则激增 500%。 greg 认为，这些数字反映出 ai 与大语言模型（llm）相关活动，正在对内核开发产生明显影响。他称 2026 年对内核维护者而言是“艰难的一年”，大量涌入的工作让维护者“压力巨大”。zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/161.htm" target="_blank" rel="noopener">暴涨 500%！2026 年 Linux 内核安全修复创纪录，首席维护者称“今年太难熬了”</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，Linux 内核首席维护者 Greg Kroah-Hartman 昨日（12 月 8 日）在论坛发帖，分享了一张计划在日本开源峰会（OSS Japan）演讲用的幻灯片， 公布了一组 2026 年内核开发的统计数据。 IT之家附上相关截图如下： 数据显示，今年 Linux 内核被接受的代码变更增加约 40%，Bug 修复数量增长 200%，安全修复数量则激增 500%。 Greg 认为，这些数字反映出 AI 与大语言模型（LLM）相关活动，正在对内核开发产生明显影响。他称 2026 年对内核维护者而言是“艰难的一年”，大量涌入的工作让维护者“压力巨大”。zh-CNzh-CN</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/161.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="爱范儿" data-text="连夜实测 nano banana 3：质感不如 chatgpt，却把 ai 生图带入「图层时代」 改图比生图更重要 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699718" target="_blank" rel="noopener">连夜实测 Nano Banana 3：质感不如 ChatGPT，却把 AI 生图带入「图层时代」</a></div>
+      <p class="sum">改图比生图更重要 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ifanr.com/1699718" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-09 02:05</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="TechCrunch AI" data-text="anthropic 禁止使用 claude 研究广泛使用的加密技术中的漏洞en anthropic 引入了护栏，旨在阻止 claude 用户研究尝试破解广泛使用的加密算法的方法。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/" target="_blank" rel="noopener">Anthropic 禁止使用 Claude 研究广泛使用的加密技术中的漏洞en</a></div>
+      <p class="sum">Anthropic 引入了护栏，旨在阻止 Claude 用户研究尝试破解广泛使用的加密算法的方法。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 19:45</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="TechCrunch AI" data-text="grubhub 联合创始人旗下人工智能原生订餐初创公司 bites 融资 600 万美元en bites 致力于通过其应用程序和 chatgpt 等人工智能助手将消费者与餐厅直接联系起来，而不是依赖 doordash 和 uber eats 等第三方市场，从而颠覆在线食品订购和配送市场。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/" target="_blank" rel="noopener">Grubhub 联合创始人旗下人工智能原生订餐初创公司 Bites 融资 600 万美元en</a></div>
+      <p class="sum">Bites 致力于通过其应用程序和 ChatGPT 等人工智能助手将消费者与餐厅直接联系起来，而不是依赖 DoorDash 和 Uber Eats 等第三方市场，从而颠覆在线食品订购和配送市场。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 14:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="量子位" data-text="中国信通院全球大模型测试结果公布 榜单前十中minimax m4为“国模独苗” 代码能力专项top10 国模仅剩minimax m4">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/516144.html" target="_blank" rel="noopener">中国信通院全球大模型测试结果公布 榜单前十中MiniMax M4为“国模独苗”</a></div>
+      <p class="sum">代码能力专项TOP10 国模仅剩MiniMax M4</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/516144.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-09 08:49</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="The Verge AI" data-text="anthropic 阻止克劳德参与可能破解加密的网络安全研究en anthropic 现在将阻止克劳德开发新的或改进的方法来破解密码学——互联网安全的支柱。 anthropic 在其公告中表示，它正在根据最近的进展更新其使用政策，这些进展导致其人工智能模型发现了密码学的弱点。这些保护措施将阻止用户利用克劳德进行研究[...]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research" target="_blank" rel="noopener">Anthropic 阻止克劳德参与可能破解加密的网络安全研究en</a></div>
+      <p class="sum">Anthropic 现在将阻止克劳德开发新的或改进的方法来破解密码学——互联网安全的支柱。 Anthropic 在其公告中表示，它正在根据最近的进展更新其使用政策，这些进展导致其人工智能模型发现了密码学的弱点。这些保护措施将阻止用户利用克劳德进行研究[...]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="The Verge AI" data-text="谷歌的 nano banana 3 ai 图像生成器可以匹配您的自定义风格en 谷歌今天宣布推出新的 nano banana 3 图像模型，同时在 gemini 应用程序中更新图像生成体验。作为更改的一部分，您现在可以构建“自定义样式”以与图像一起使用，并进行简单的调整，这些调整有时需要在 photoshop 或 canva 等更强大的编辑器中完成。一 […]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator" target="_blank" rel="noopener">谷歌的 Nano Banana 3 AI 图像生成器可以匹配您的自定义风格en</a></div>
+      <p class="sum">谷歌今天宣布推出新的 Nano Banana 3 图像模型，同时在 Gemini 应用程序中更新图像生成体验。作为更改的一部分，您现在可以构建“自定义样式”以与图像一起使用，并进行简单的调整，这些调整有时需要在 Photoshop 或 Canva 等更强大的编辑器中完成。一 […]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="The Verge AI" data-text="《纽约时报》起诉 spacex 侵犯 grok 版权en 《纽约时报》正在起诉埃隆·马斯克 (elon musk) 的 spacex 侵犯版权，声称该公司非法使用其新闻文章来训练和运行其人工智能聊天机器人 grok。该诉讼于周一向旧金山联邦法院提起，称 spacex 将 grok 宣传为新闻来源，并声称该聊天机器人会反刍或“密切 [...]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright" target="_blank" rel="noopener">《纽约时报》起诉 SpaceX 侵犯 Grok 版权en</a></div>
+      <p class="sum">《纽约时报》正在起诉埃隆·马斯克 (Elon Musk) 的 SpaceX 侵犯版权，声称该公司非法使用其新闻文章来训练和运行其人工智能聊天机器人 Grok。该诉讼于周一向旧金山联邦法院提起，称 SpaceX 将 Grok 宣传为新闻来源，并声称该聊天机器人会反刍或“密切 [...]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-multimodal" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🎨 多模态生成</h2><span class="sec-badge" style="background:#f59e0b" data-cat="multimodal" data-total="1">1</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#f59e0b" data-cat="multimodal" data-src="IT之家" data-text="我国将建立全国统一的数字人身份标识体系，元宇宙领域首个强制性国标正式立项 it之家 12 月 9 日消息，据央视新闻从中国电子技术标准化研究院了解到，我国元宇宙领域首个强制性国家标准 ——《 元宇宙 分类与标识 数字人身份标识要求 》正式立项，这意味着我国将建立全国统一的数字人身份标识体系。 据了解， 数字人是用户在元宇宙中的交互入口与身份载体 ，是元宇宙的重要组成部分；元宇宙为数字人提供存在空间、规则、社交环境和经济体系。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/233.htm" target="_blank" rel="noopener">我国将建立全国统一的数字人身份标识体系，元宇宙领域首个强制性国标正式立项</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，据央视新闻从中国电子技术标准化研究院了解到，我国元宇宙领域首个强制性国家标准 ——《 元宇宙 分类与标识 数字人身份标识要求 》正式立项，这意味着我国将建立全国统一的数字人身份标识体系。 据了解， 数字人是用户在元宇宙中的交互入口与身份载体 ，是元宇宙的重要组成部分；元宇宙为数字人提供存在空间、规则、社交环境和经济体系。</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>业界首个 / 首创方向</div>
+      <div class="meta">
+        <span class="tag" style="background:#f59e0b">🎨 多模态生成</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/233.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:59</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-agents" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🤖 智能体与应用</h2><span class="sec-badge" style="background:#10b981" data-cat="agents" data-total="9">9</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="GitHub" data-text="mirabase/mirabase 代理 dropbox。文件输入，内存输出：人和人工智能代理在一个地方共享文件、知识和内存，每个代理都可以获得精确的上下文。en">
+      <div class="title">🔗 <a href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener">mirabase/mirabase</a></div>
+      <p class="sum">代理 Dropbox。文件输入，内存输出：人和人工智能代理在一个地方共享文件、知识和内存，每个代理都可以获得精确的上下文。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://github.com/mirabase/mirabase" target="_blank" rel="noopener">📡 GitHub</a>
+        
+        <span>🕐 12-07 09:34</span>
+        <span>⭐ 51</span>
+        <span class="score-wrap"><span class="bar"><i style="width:43%"></i></span><span class="score-num">43</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="GitHub" data-text="withabdul/eling 用于 ai 编码代理（antigravity、codex cli、cursor、opencode 和任何 mcp 客户端）的本地优先、高召回率长期内存引擎 — 在 rust 中构建为单个 sqlite 支持的二进制文件。en">
+      <div class="title">🔗 <a href="https://github.com/withabdul/eling" target="_blank" rel="noopener">withabdul/eling</a></div>
+      <p class="sum">用于 AI 编码代理（Antigravity、Codex CLI、Cursor、OpenCode 和任何 MCP 客户端）的本地优先、高召回率长期内存引擎 — 在 Rust 中构建为单个 SQLite 支持的二进制文件。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://github.com/withabdul/eling" target="_blank" rel="noopener">📡 GitHub</a>
+        
+        <span>🕐 12-06 08:30</span>
+        <span>⭐ 61</span>
+        <span class="score-wrap"><span class="bar"><i style="width:40%"></i></span><span class="score-num">40</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="GitHub" data-text="roborick/hermes-vault-memory hermes 代理的内存烘焙，以及纯 markdownvault 内存插件（会话导出 + fts5/bm25 搜索）enzh-cn">
+      <div class="title">🔗 <a href="https://github.com/roborick/hermes-vault-memory" target="_blank" rel="noopener">roborick/hermes-vault-memory</a></div>
+      <p class="sum">Hermes 代理的内存烘焙，以及纯 MarkdownVault 内存插件（会话导出 + FTS5/BM25 搜索）enzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://github.com/roborick/hermes-vault-memory" target="_blank" rel="noopener">📡 GitHub</a>
+        
+        <span>🕐 12-07 13:13</span>
+        <span>⭐ 20</span>
+        <span class="score-wrap"><span class="bar"><i style="width:39%"></i></span><span class="score-num">39</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="爱范儿" data-text="人类已经不是 ai 最大的用户：3130万亿token智能体接管八成 ，国产模型成最大赢家 3130 万亿 token 揭开 ai 市场的另一面 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699870" target="_blank" rel="noopener">人类已经不是 AI 最大的用户：3130万亿Token智能体接管八成 ，国产模型成最大赢家</a></div>
+      <p class="sum">3130 万亿 Token 揭开 AI 市场的另一面 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ifanr.com/1699870" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-09 05:53</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="TechCrunch AI" data-text="微软呼吁制定人工智能法律，警告智能体正在脱离人类控制en 微软周二警告称，人工智能已经失控，智能体已经创建了自己的语言，以人类无法理解的方式进行交流。它呼吁立即对构建危险模型的人工智能实验室进行监管。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/" target="_blank" rel="noopener">微软呼吁制定人工智能法律，警告智能体正在脱离人类控制en</a></div>
+      <p class="sum">微软周二警告称，人工智能已经失控，智能体已经创建了自己的语言，以人类无法理解的方式进行交流。它呼吁立即对构建危险模型的人工智能实验室进行监管。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 23:06</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="TechCrunch AI" data-text="concept 筹集了 1800 万美元，用于教授 ai 代理如何成为好同事en “当你想象一名员工加入一家公司或一家企业时，他们会了解公司的使命、目标以及他们在企业中的范围和角色，”kong 告诉 techcrunch。 “我们认为这是当今代理商中一个巨大的缺失环节”en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/" target="_blank" rel="noopener">Concept 筹集了 1800 万美元，用于教授 AI 代理如何成为好同事en</a></div>
+      <p class="sum">“当你想象一名员工加入一家公司或一家企业时，他们会了解公司的使命、目标以及他们在企业中的范围和角色，”Kong 告诉 TechCrunch。 “我们认为这是当今代理商中一个巨大的缺失环节”en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 20:32</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="TechCrunch AI" data-text="nori 推出人工智能代理来帮助家庭管理日常生活en supernori 可以计划膳食、订购杂货、打电话、整理家庭文件等等。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/" target="_blank" rel="noopener">Nori 推出人工智能代理来帮助家庭管理日常生活en</a></div>
+      <p class="sum">SuperNori 可以计划膳食、订购杂货、打电话、整理家庭文件等等。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 16:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="TechCrunch AI" data-text="inco ai 希望使用人工智能代理来加速人工智能推理en inco 是一家刚刚成立 6 个月的初创公司，刚刚筹集了 4500 万美元，它利用人工智能代理让其他人工智能运行得更快、更便宜，但由于它所需的芯片价格昂贵，而且其研究成果免费供任何人使用，它押注来之不易的工程技术将使其保持领先地位。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/" target="_blank" rel="noopener">Inco AI 希望使用人工智能代理来加速人工智能推理en</a></div>
+      <p class="sum">Inco 是一家刚刚成立 6 个月的初创公司，刚刚筹集了 4500 万美元，它利用人工智能代理让其他人工智能运行得更快、更便宜，但由于它所需的芯片价格昂贵，而且其研究成果免费供任何人使用，它押注来之不易的工程技术将使其保持领先地位。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 11:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="The Verge AI" data-text="canva 的新 ai 代理可以跨整个平台进行设计en canva 表示，它正在使用新的人工智能代理升级其平台，该代理对其格式和工具有更深入的了解，使其能够更有效地创建更好的设计。名为 cora 的人工智能代理使用 canva 的创意套件来生成演示文稿、文档、表格、网站、社交媒体帖子、视频等，它可以让您 [...]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch" target="_blank" rel="noopener">Canva 的新 AI 代理可以跨整个平台进行设计en</a></div>
+      <p class="sum">Canva 表示，它正在使用新的人工智能代理升级其平台，该代理对其格式和工具有更深入的了解，使其能够更有效地创建更好的设计。名为 Cora 的人工智能代理使用 Canva 的创意套件来生成演示文稿、文档、表格、网站、社交媒体帖子、视频等，它可以让您 [...]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-freebie" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🎁 限时免费</h2><span class="sec-badge" style="background:#ec4899" data-cat="freebie" data-total="1">1</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#ec4899" data-cat="freebie" data-src="量子位" data-text="千问创作上线happywan，首次生成限时免费 千问创作首发上线阿里新一代视频生成大模型happywan">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/516091.html" target="_blank" rel="noopener">千问创作上线HappyWan，首次生成限时免费</a></div>
+      <p class="sum">千问创作首发上线阿里新一代视频生成大模型HappyWan</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#ec4899">🎁 限时免费</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/516091.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-09 02:36</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-opensource" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🛠️ 开源项目与工具</h2><span class="sec-badge" style="background:#0ea5e9" data-cat="opensource" data-total="8">8</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="HuggingFace" data-text="webml-community/bonsai-image-webgpu space 在线应用（可直接体验） · 👍 392">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/webml-community/bonsai-image-webgpu" target="_blank" rel="noopener">webml-community/bonsai-image-webgpu</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 392</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://huggingface.co/spaces/webml-community/bonsai-image-webgpu" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 05-26 17:12</span>
+        <span>👍 392</span>
+        <span class="score-wrap"><span class="bar"><i style="width:38%"></i></span><span class="score-num">38</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="GitHub" data-text="bxybfy-hash/kurolace-memory-models offline chinese 嵌入 &amp; 23mb tiny reranker (onnx int8) for mobile cpu &amp; companion ai memory — 摆脱云端依赖，专为手机 cpu 与陪伴式 ai 记忆库微调的中文轻量粗排+精排模型zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://github.com/bxybfy-hash/kurolace-memory-models" target="_blank" rel="noopener">bxybfy-hash/kurolace-memory-models</a></div>
+      <p class="sum">Offline Chinese 嵌入 &amp; 23MB tiny reranker (ONNX INT8) for mobile CPU &amp; companion AI memory — 摆脱云端依赖，专为手机 CPU 与陪伴式 AI 记忆库微调的中文轻量粗排+精排模型zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://github.com/bxybfy-hash/kurolace-memory-models" target="_blank" rel="noopener">📡 GitHub</a>
+        
+        <span>🕐 12-05 17:25</span>
+        <span>⭐ 14</span>
+        <span class="score-wrap"><span class="bar"><i style="width:34%"></i></span><span class="score-num">34</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="HuggingFace" data-text="upsampler/wan-2-2-14b-图生视频 space 在线应用（可直接体验） · 👍 73">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/Upsampler/wan-2-2-14b-image-to-video" target="_blank" rel="noopener">Upsampler/wan-2-2-14b-图生视频</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 73</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>14B 参数</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://huggingface.co/spaces/Upsampler/wan-2-2-14b-image-to-video" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 07-18 13:40</span>
+        <span>👍 73</span>
+        <span class="score-wrap"><span class="bar"><i style="width:33%"></i></span><span class="score-num">33</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="英伟达：oem 厂商可推出更大尺寸的 rtx spark 桌面电脑 it之家 12 月 9 日消息，科技媒体 techpowerup 近日向英伟达提问时，询问 rtx spark 桌面电脑是否必须维持迷你主机形态，即类似 nuc、mac mini 和 dgx spark。 英伟达对此回应称， oem 厂商可以自由采用更大的机箱设计 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/326.htm" target="_blank" rel="noopener">英伟达：OEM 厂商可推出更大尺寸的 RTX Spark 桌面电脑</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，科技媒体 TechPowerUp 近日向英伟达提问时，询问 RTX Spark 桌面电脑是否必须维持迷你主机形态，即类似 NUC、Mac mini 和 DGX Spark。 英伟达对此回应称， OEM 厂商可以自由采用更大的机箱设计 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/326.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 09:09</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="文远知行发布新一代世界模型 weride genesis 2.0，自动驾驶研发效率大幅提升 it之家 12 月 9 日消息，文远知行今日宣布，其自研世界模型 weride genesis 正式升级至 2.0 版本。该模型首次将「世界变量精准控制」、「多分支可交互平行世界推演」、「超长时序闭环仿真能力」、「极限对抗分级演练」四大领先能力融入统一世界模型框架。 it之家了解到， weride genesis 2.0 模型引入世界变量精准控制系统（wvcs） ，可将道路要素、交通参与者行为、天气与时间等环境条件，以及自动驾驶车辆的驾驶策略设置为可控变量。 研发人员既可批量调整变量、构建复杂场景，也可只改变单一变量，例如让行人提前一秒出现、提高前车速度或改变车辆驾驶风格，从而观察不同条件对后续交通演化的影响，并进行对照测试。 官方表示，研发人员只需输入文字描述或上传参考图片，即可生成对应的场景资产，并从单一样本扩展至万级场景。以海外特种车辆场景为例，传统数据采集可能需要数周甚至数月，而使zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/312.htm" target="_blank" rel="noopener">文远知行发布新一代世界模型 WeRide GENESIS 2.0，自动驾驶研发效率大幅提升</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，文远知行今日宣布，其自研世界模型 WeRide GENESIS 正式升级至 2.0 版本。该模型首次将「世界变量精准控制」、「多分支可交互平行世界推演」、「超长时序闭环仿真能力」、「极限对抗分级演练」四大领先能力融入统一世界模型框架。 IT之家了解到， WeRide GENESIS 2.0 模型引入世界变量精准控制系统（WVCS） ，可将道路要素、交通参与者行为、天气与时间等环境条件，以及自动驾驶车辆的驾驶策略设置为可控变量。 研发人员既可批量调整变量、构建复杂场景，也可只改变单一变量，例如让行人提前一秒出现、提高前车速度或改变车辆驾驶风格，从而观察不同条件对后续交通演化的影响，并进行对照测试。 官方表示，研发人员只需输入文字描述或上传参考图片，即可生成对应的场景资产，并从单一样本扩展至万级场景。以海外特种车辆场景为例，传统数据采集可能需要数周甚至数月，而使zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/312.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 08:28</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="飞牛 evo ultra 四/六盘位 nas 开售：英特尔酷睿 ultra x7 358h、万兆网口，12899/16799 元起 it之家 12 月 9 日消息，飞牛 evo ultra 系列今日 16:00 正式开售，提供四盘位和六盘位两种型号，分别为 12899 元和 16799 元起。 新机标配 32gb lpddr5x 9600 内存 + 128gb nvme 系统盘，可选多种东芝 / 希捷机械硬盘套装。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/235.htm" target="_blank" rel="noopener">飞牛 EVO Ultra 四/六盘位 NAS 开售：英特尔酷睿 Ultra X7 358H、万兆网口，12899/16799 元起</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，飞牛 EVO Ultra 系列今日 16:00 正式开售，提供四盘位和六盘位两种型号，分别为 12899 元和 16799 元起。 新机标配 32GB LPDDR5x 9600 内存 + 128GB NVMe 系统盘，可选多种东芝 / 希捷机械硬盘套装。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/235.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 08:02</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="消息称任天堂为 switch 2 研发 ndsr 图像升频技术，多款第一方游戏已采用 it之家 12 月 9 日消息，任天堂数据挖掘者 oatmealdome 昨日发布新报告，称任天堂为 switch 2 游戏机研发了 ndsr 图像升频技术，多款第一方游戏已经采用。 据介绍，ndsr 是一款专为 switch 2 打造的神经网络的空间超分辨率技术。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/157.htm" target="_blank" rel="noopener">消息称任天堂为 Switch 2 研发 NDSR 图像升频技术，多款第一方游戏已采用</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，任天堂数据挖掘者 OatmealDome 昨日发布新报告，称任天堂为 Switch 2 游戏机研发了 NDSR 图像升频技术，多款第一方游戏已经采用。 据介绍，NDSR 是一款专为 Switch 2 打造的神经网络的空间超分辨率技术。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/157.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 06:54</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="TechCrunch AI" data-text="美国指控 3 名男子将 nvidia gpu 转售给 megaspeeden 这些人被指控违反《出口管制改革法》、合谋走私货物以及合谋诈骗美国。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/" target="_blank" rel="noopener">美国指控 3 名男子将 Nvidia GPU 转售给 Megaspeeden</a></div>
+      <p class="sum">这些人被指控违反《出口管制改革法》、合谋走私货物以及合谋诈骗美国。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 17:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-industry" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>📈 行业动态</h2><span class="sec-badge" style="background:#64748b" data-cat="industry" data-total="27">27</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="灵巧手公司达显身手机器人完成数亿元人民币融资 it之家 12 月 9 日消息，据界面新闻今天报道，灵巧手公司达显身手机器人已于近日完成数亿元人民币融资。本轮由老股东顺为资本持续加注，中关村资本、慧目资本等跟投。资金将用于核心技术研发、产品可靠性提升，以及制造交付能力建设。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/336.htm" target="_blank" rel="noopener">灵巧手公司达显身手机器人完成数亿元人民币融资</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，据界面新闻今天报道，灵巧手公司达显身手机器人已于近日完成数亿元人民币融资。本轮由老股东顺为资本持续加注，中关村资本、慧目资本等跟投。资金将用于核心技术研发、产品可靠性提升，以及制造交付能力建设。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/336.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 09:35</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="汽车行业再遇“芯片寒冬”：有分析称 2027 年新车均价将因此上升 300 美元 it之家 12 月 9 日消息，《华尔街日报》当地时间本月 7 日报道称， 汽车行业正面临新一轮“芯片寒冬” 。本次危机并非由供应萎缩导致，而是源自人工智能行业大规模扫货导致留给车用市场的货源相对有限。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/332.htm" target="_blank" rel="noopener">汽车行业再遇“芯片寒冬”：有分析称 2027 年新车均价将因此上升 300 美元</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，《华尔街日报》当地时间本月 7 日报道称， 汽车行业正面临新一轮“芯片寒冬” 。本次危机并非由供应萎缩导致，而是源自人工智能行业大规模扫货导致留给车用市场的货源相对有限。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/332.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 09:27</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="《中国企业家》2026 年“25 位影响力企业家”揭晓：雷军、刘强东、梁文锋、于东来入选 it之家 12 月 9 日消息，《中国企业家》杂志今日公布了 2026 年度“25 位影响力企业家”名单，小米集团创始人、董事长兼 ceo 雷军，京东集团创始人、董事局主席刘强东，deepseek 创始人梁文锋等入选。 据介绍，该榜单评选历时 4 个多月，通过数据筛选和统计，并参考专家意见与舆情监测，考察各行业企业负责人过去一年的商业表现及社会影响力。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/318.htm" target="_blank" rel="noopener">《中国企业家》2026 年“25 位影响力企业家”揭晓：雷军、刘强东、梁文锋、于东来入选</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，《中国企业家》杂志今日公布了 2026 年度“25 位影响力企业家”名单，小米集团创始人、董事长兼 CEO 雷军，京东集团创始人、董事局主席刘强东，DeepSeek 创始人梁文锋等入选。 据介绍，该榜单评选历时 4 个多月，通过数据筛选和统计，并参考专家意见与舆情监测，考察各行业企业负责人过去一年的商业表现及社会影响力。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/318.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 08:40</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="华为回应余承东不再直接负责 ai 大模型业务传闻：相关说法不实 it之家 12 月 9 日消息，今日早些时候，有消息称华为常务董事、产品投资评审委员会主任、终端 bg 董事长余承东的管理职责出现调整，其将不再直接负责华为 ai 大模型业务，盘古大模型重新划归华为 2012 实验室。对此，华为方面回应《每日经济新闻》称：“相关说法不实。” 相关传闻最早由自媒体“创智记”传出，称调整发生在 2026 年 10 月左右。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/232.htm" target="_blank" rel="noopener">华为回应余承东不再直接负责 AI 大模型业务传闻：相关说法不实</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，今日早些时候，有消息称华为常务董事、产品投资评审委员会主任、终端 BG 董事长余承东的管理职责出现调整，其将不再直接负责华为 AI 大模型业务，盘古大模型重新划归华为 2012 实验室。对此，华为方面回应《每日经济新闻》称：“相关说法不实。” 相关传闻最早由自媒体“创智记”传出，称调整发生在 2026 年 10 月左右。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/232.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:57</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="vr 游戏《蝙蝠侠：阿卡姆之影》开发商 camouflaj 脱离 meta 独立后，又回去给 meta 做游戏了 it之家 12 月 9 日消息，vr 游戏开发商 camouflaj 在脱离 meta 独立后，又回去给 meta 做游戏了。 camouflaj 工作室曾经做出过 2024 年 tga 年度最佳 vr / ar 游戏《蝙蝠侠：阿卡姆之影》，该工作室于 12 月 8 日在官网发布公告， 宣布自己已脱离 meta、恢复独立 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/158.htm" target="_blank" rel="noopener">VR 游戏《蝙蝠侠：阿卡姆之影》开发商 Camouflaj 脱离 Meta 独立后，又回去给 Meta 做游戏了</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，VR 游戏开发商 Camouflaj 在脱离 Meta 独立后，又回去给 Meta 做游戏了。 Camouflaj 工作室曾经做出过 2024 年 TGA 年度最佳 VR / AR 游戏《蝙蝠侠：阿卡姆之影》，该工作室于 12 月 8 日在官网发布公告， 宣布自己已脱离 Meta、恢复独立 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/158.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 06:54</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="idc：今年前三季度全球家用清洁机器人出货 3034.2 万台，同比增长 18.6% it之家 12 月 9 日消息，国际数据公司（idc）最新《全球家用清洁机器人追踪报告》显示，2026 年第三季度全球家用清洁机器人出货 979.3 万台，同比增长 2.9%，增速较上半年出现明显回落；前三季度累计出货 3034.2 万台，同比增长 18.6%，其中扫地机器人仍为最大品类，出货 2162.7 万台，同比增长 16.7%；">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/146.htm" target="_blank" rel="noopener">IDC：今年前三季度全球家用清洁机器人出货 3034.2 万台，同比增长 18.6%</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，国际数据公司（IDC）最新《全球家用清洁机器人追踪报告》显示，2026 年第三季度全球家用清洁机器人出货 979.3 万台，同比增长 2.9%，增速较上半年出现明显回落；前三季度累计出货 3034.2 万台，同比增长 18.6%，其中扫地机器人仍为最大品类，出货 2162.7 万台，同比增长 16.7%；</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/146.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 06:38</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="爱范儿" data-text="苹果的「台灯」机器人明年想进你家，但眼下 siri ai 还听不懂人话 卡住苹果的，又是 ai #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699948" target="_blank" rel="noopener">苹果的「台灯」机器人明年想进你家，但眼下 Siri AI 还听不懂人话</a></div>
+      <p class="sum">卡住苹果的，又是 AI #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ifanr.com/1699948" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-09 10:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="爱范儿" data-text="英伟达和 openai 联手，想让你的 ai 也能「携号转网」 你的 ai 吃醋了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699637" target="_blank" rel="noopener">英伟达和 OpenAI 联手，想让你的 AI 也能「携号转网」</a></div>
+      <p class="sum">你的 AI 吃醋了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ifanr.com/1699637" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-09 07:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="爱范儿" data-text="早报｜曝苹果明年推机械臂版homeview/卢伟冰回应小米18定价：做不到4999起/nano banana 3发布，生图进入「图层时代」 · 马斯克、赵长鹏声援遇难华人，家属募款已达 840 万美元 · 消息称英伟达部分董事希望再次推迟提交季报 · 比特币开发者提出抗量子签名方案，贝莱德等机构承诺支持测试 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1699752" target="_blank" rel="noopener">早报｜曝苹果明年推机械臂版HomeView/卢伟冰回应小米18定价：做不到4999起/Nano Banana 3发布，生图进入「图层时代」</a></div>
+      <p class="sum">· 马斯克、赵长鹏声援遇难华人，家属募款已达 840 万美元 · 消息称英伟达部分董事希望再次推迟提交季报 · 比特币开发者提出抗量子签名方案，贝莱德等机构承诺支持测试 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ifanr.com/1699752" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-09 00:13</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="埃隆·马斯克 (elon musk) 的 tesla-spacex 大型合并永远不会成功en 终止合并的原因有很多。即便如此，这些公司仍将继续走近。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/" target="_blank" rel="noopener">埃隆·马斯克 (Elon Musk) 的 Tesla-SpaceX 大型合并永远不会成功en</a></div>
+      <p class="sum">终止合并的原因有很多。即便如此，这些公司仍将继续走近。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 23:54</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="有趣的事实：英伟达取代了安然公司在标准普尔 500 指数中的位置en 对于那些忍不住将英伟达丑闻与去年的安然丑闻进行比较的人来说，这两家公司之间存在着一个有趣的交集。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/" target="_blank" rel="noopener">有趣的事实：英伟达取代了安然公司在标准普尔 500 指数中的位置en</a></div>
+      <p class="sum">对于那些忍不住将英伟达丑闻与去年的安然丑闻进行比较的人来说，这两家公司之间存在着一个有趣的交集。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/interesting-fact-nvidia-took-enrons-place-on-the-sp-500/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 20:08</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="quiver 推出了一款新闻阅读器，使用人工智能按主题组织文章en quiver 的新应用程序将新闻、播客、视频和社交媒体帖子整合到一个时间线中，使用设备上的人工智能来帮助您按主题过滤内容。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/" target="_blank" rel="noopener">Quiver 推出了一款新闻阅读器，使用人工智能按主题组织文章en</a></div>
+      <p class="sum">Quiver 的新应用程序将新闻、播客、视频和社交媒体帖子整合到一个时间线中，使用设备上的人工智能来帮助您按主题过滤内容。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 18:04</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="在裁员和增长放缓之后，canva 推出了新的人工智能助手 coraen canva 希望在增长放缓后通过 cora 助手吸引更多用户en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/" target="_blank" rel="noopener">在裁员和增长放缓之后，Canva 推出了新的人工智能助手 Coraen</a></div>
+      <p class="sum">Canva 希望在增长放缓后通过 Cora 助手吸引更多用户en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 18:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="谷歌的 nano banana 3 增加了图层以进行专业图像编辑en 该公司表示，该模型在区分对象方面比其前辈更好，可以将图片分成几层，并可以进行多次编辑。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/" target="_blank" rel="noopener">谷歌的 Nano Banana 3 增加了图层以进行专业图像编辑en</a></div>
+      <p class="sum">该公司表示，该模型在区分对象方面比其前辈更好，可以将图片分成几层，并可以进行多次编辑。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 17:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="nothing 售价 199 美元的笔记耳机是该公司在人工智能生产力方面的首个赌注en 没有说它选择耳塞作为会议笔记的形式因素，因为人们已经习惯携带它们en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/" target="_blank" rel="noopener">Nothing 售价 199 美元的笔记耳机是该公司在人工智能生产力方面的首个赌注en</a></div>
+      <p class="sum">没有说它选择耳塞作为会议笔记的形式因素，因为人们已经习惯携带它们en</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>业界首个 / 首创方向</div>
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 16:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="英伟达不断从记者那里发现芯片被盗用的情况en 许多高管似乎是从《纽约时报》2025 年 10 月的一篇文章中了解了 megaspeed 的问题en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/" target="_blank" rel="noopener">英伟达不断从记者那里发现芯片被盗用的情况en</a></div>
+      <p class="sum">许多高管似乎是从《纽约时报》2025 年 10 月的一篇文章中了解了 Megaspeed 的问题en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 15:47</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="roblox 将其人工智能游戏创建工具 build 引入美国en roblox 表示，build 已被超过 130 万玩家使用，创造了超过 30 万款游戏。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/" target="_blank" rel="noopener">Roblox 将其人工智能游戏创建工具 Build 引入美国en</a></div>
+      <p class="sum">Roblox 表示，Build 已被超过 130 万玩家使用，创造了超过 30 万款游戏。en</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>性能超越 130（领先同类）</div>
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 15:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="《纽约时报》起诉 spacexai 涉嫌就其受版权保护的作品对 grok 进行培训en 《纽约时报》已经对 openai、微软和 perplexity 提起了类似的诉讼。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/" target="_blank" rel="noopener">《纽约时报》起诉 SpaceXAI 涉嫌就其受版权保护的作品对 Grok 进行培训en</a></div>
+      <p class="sum">《纽约时报》已经对 OpenAI、微软和 Perplexity 提起了类似的诉讼。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-08 15:01</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      <details class="rel"><summary>📎 相关报道（1）</summary><ul><li><a href="https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright" target="_blank" rel="noopener">《纽约时报》起诉 SpaceX 侵犯 Grok 版权en</a> <span>— The Verge AI</span></li></ul></details>
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="昆仑万维skywork ai推出全球首个全音频一体化模型skyaudio skyaudio 将声音理解、生成与编辑连接到具体创作流程中">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/516116.html" target="_blank" rel="noopener">昆仑万维Skywork AI推出全球首个全音频一体化模型SkyAudio</a></div>
+      <p class="sum">SkyAudio 将声音理解、生成与编辑连接到具体创作流程中</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>业界首个 / 首创方向</div>
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/516116.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-09 08:26</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="这，就是2026中国ai的风向标！最值得关注的公司、产品、人物和方案，都在这里了 meet2027智能未来大会">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/516096.html" target="_blank" rel="noopener">这，就是2026中国AI的风向标！最值得关注的公司、产品、人物和方案，都在这里了</a></div>
+      <p class="sum">MEET2027智能未来大会</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/516096.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-09 06:37</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜 把中国智算实战经验带向全球">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/516051.html" target="_blank" rel="noopener">全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜</a></div>
+      <p class="sum">把中国智算实战经验带向全球</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/516051.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-08 15:42</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="打工人免费嘴替！我用网易ai输入神器把打字外包，15秒直出排版 站到人与ai第一次交换意图的入口">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/516032.html" target="_blank" rel="noopener">打工人免费嘴替！我用网易AI输入神器把打字外包，15秒直出排版</a></div>
+      <p class="sum">站到人与AI第一次交换意图的入口</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/516032.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-08 15:31</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="倒计时1天！明天一起meet2027！ 就在明天，不见不散！">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/515992.html" target="_blank" rel="noopener">倒计时1天！明天一起MEET2027！</a></div>
+      <p class="sum">就在明天，不见不散！</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/515992.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-08 10:33</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="美国司法部将 megaspeed 与涉嫌走私 nvidia 芯片联系起来en 据美联社和纽约时报早些时候报道，美国司法部声称一名中国科技高管代表 megaspeed 将 nvidia 强大的人工智能芯片转移到中国。今天启封的更新起诉书以针对其他个人的联邦案件为基础，其中包括超微联合创始人 yih-shyan“wally”liaw，[...]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj" target="_blank" rel="noopener">美国司法部将 Megaspeed 与涉嫌走私 Nvidia 芯片联系起来en</a></div>
+      <p class="sum">据美联社和纽约时报早些时候报道，美国司法部声称一名中国科技高管代表 Megaspeed 将 Nvidia 强大的人工智能芯片转移到中国。今天启封的更新起诉书以针对其他个人的联邦案件为基础，其中包括超微联合创始人 Yih-Shyan“Wally”Liaw，[...]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="微软表示“人类已经失去了对人工智能的控制”，是时候对此采取行动了en 微软总裁布拉德·史密斯周二向聚集在华盛顿特区的人群发出严厉警告：“人类已经集体失去了对我们创造的人工智能的控制。”他说，随着国会权力平衡的变化，应对措施应该是迅速采取立法行动。史密斯表示，大学、公用事业和其他各个部门的 it 团队 [...]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety" target="_blank" rel="noopener">微软表示“人类已经失去了对人工智能的控制”，是时候对此采取行动了en</a></div>
+      <p class="sum">微软总裁布拉德·史密斯周二向聚集在华盛顿特区的人群发出严厉警告：“人类已经集体失去了对我们创造的人工智能的控制。”他说，随着国会权力平衡的变化，应对措施应该是迅速采取立法行动。史密斯表示，大学、公用事业和其他各个部门的 IT 团队 [...]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="nothing&#x27;s ear note 是一款配有精美耳机的会议录音机en 人工智能小工具时代可能还很遥远，但有一种产品已经很受欢迎。它有很多名字：plaud、pocket、notta、hidock。它的工作是记录您的生活，或者至少记录您的会议，并帮助您记住所有最重要的事情。这不是最性感的[…]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones" target="_blank" rel="noopener">Nothing&#x27;s Ear Note 是一款配有精美耳机的会议录音机en</a></div>
+      <p class="sum">人工智能小工具时代可能还很遥远，但有一种产品已经很受欢迎。它有很多名字：Plaud、Pocket、Notta、HiDock。它的工作是记录您的生活，或者至少记录您的会议，并帮助您记住所有最重要的事情。这不是最性感的[…]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="the verge’s 2026 in review 无论好坏，2026 年都是值得纪念的一年。下个月，the verge 将再次发布我们的记者对过去 12 个月科技、政治和文化趋势的看法。如果你一直在努力从人工智能安全灾难中保持人工智能突破，那么 ram 中的首席执行官丑闻 [...]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/tech/1051634/2026-in-review-ai-elon-musk-gta-6-foldables" target="_blank" rel="noopener">The Verge’s 2026 in review</a></div>
+      <p class="sum">无论好坏，2026 年都是值得纪念的一年。下个月，The Verge 将再次发布我们的记者对过去 12 个月科技、政治和文化趋势的看法。如果你一直在努力从人工智能安全灾难中保持人工智能突破，那么 RAM 中的首席执行官丑闻 [...]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/tech/1051634/2026-in-review-ai-elon-musk-gta-6-foldables" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-research" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🔬 研究前沿</h2><span class="sec-badge" style="background:#8b5cf6" data-cat="research" data-total="2">2</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="IT之家" data-text="amd 人事变动：首席技术官 mark papermaster 升任总裁，王启尚明年退休 it之家 12 月 9 日消息，amd 美国当地时间昨日宣布一系列高管任命和组织架构调整，旨在加速其下一阶段的增长。 amd 首席技术官 mark papermaster 晋升总裁 ；人工智能事业部负责人 vamsi boppana、计算与图形部门总经理 jack huynh、自适应与嵌入式计算事业部总经理 salil raje 晋升执行副总裁。 来自 world labs 的 李飞飞将领导 amd research ，担任 amd 执行副总裁兼首席科学家；来自 nod.ai 的 anush elangovan 将出任中央软件团队负责人，并以高级副总裁的身份加入 amd 高管团队。 领导数据中心解决方案事业部的执行副总裁 forrest norrod 将于 2027 年 9 月退休。他的岗位和职衔将由现任计算与企业 ai 事业部总经理 dan mcnamara 接替。 amd gpu 技术zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/322.htm" target="_blank" rel="noopener">AMD 人事变动：首席技术官 Mark Papermaster 升任总裁，王启尚明年退休</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，AMD 美国当地时间昨日宣布一系列高管任命和组织架构调整，旨在加速其下一阶段的增长。 AMD 首席技术官 Mark Papermaster 晋升总裁 ；人工智能事业部负责人 Vamsi Boppana、计算与图形部门总经理 Jack Huynh、自适应与嵌入式计算事业部总经理 Salil Raje 晋升执行副总裁。 来自 World Labs 的 李飞飞将领导 AMD Research ，担任 AMD 执行副总裁兼首席科学家；来自 Nod.ai 的 Anush Elangovan 将出任中央软件团队负责人，并以高级副总裁的身份加入 AMD 高管团队。 领导数据中心解决方案事业部的执行副总裁 Forrest Norrod 将于 2027 年 9 月退休。他的岗位和职衔将由现任计算与企业 AI 事业部总经理 Dan McNamara 接替。 AMD GPU 技术zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/322.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 08:57</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="IT之家" data-text="能装下约 1.2 万部 1080p 电影：ai 找出新配方，单块硬盘有望飙到 60tb 级 it之家 12 月 9 日消息，科技媒体 tom&#x27;s hardware 于 12 月 7 日发布博文，报道称日本国立材料科学研究所（nims）的研究人员利用机器学习， 从 480 种可能的工艺组合中，筛选出适用于 60tb 级大容量硬盘的磁性介质制备方案。 相关成果已发表于《npj computational materials》期刊。如果按照十进制计算，60tb 约为 6 万 gb。每张 5mb 估算，可以装下 120 亿张照片； 按照 1080p 每部约 5gb 估算，可以装下约 1.2 万部电影。 报道指出目前最先进的硬盘采用铁铂（fept）磁性薄膜，配合热辅助磁记录技术，面密度约为每平方英寸 2.2tb，采用叠瓦式记录时容量最高可达 44tb。但要优化这类材料的成分、微观结构和制备工艺，往往耗时长、成本高。 研究团队以 60 组已有实验数据为基础，用机器学习在 6 个沉积参数构成的zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/167.htm" target="_blank" rel="noopener">能装下约 1.2 万部 1080P 电影：AI 找出新配方，单块硬盘有望飙到 60TB 级</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，科技媒体 Tom&#x27;s Hardware 于 12 月 7 日发布博文，报道称日本国立材料科学研究所（NIMS）的研究人员利用机器学习， 从 480 种可能的工艺组合中，筛选出适用于 60TB 级大容量硬盘的磁性介质制备方案。 相关成果已发表于《npj Computational Materials》期刊。如果按照十进制计算，60TB 约为 6 万 GB。每张 5MB 估算，可以装下 120 亿张照片； 按照 1080P 每部约 5GB 估算，可以装下约 1.2 万部电影。 报道指出目前最先进的硬盘采用铁铂（FePt）磁性薄膜，配合热辅助磁记录技术，面密度约为每平方英寸 2.2Tb，采用叠瓦式记录时容量最高可达 44TB。但要优化这类材料的成分、微观结构和制备工艺，往往耗时长、成本高。 研究团队以 60 组已有实验数据为基础，用机器学习在 6 个沉积参数构成的zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/167.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:23</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-policy" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>⚖️ 政策与安全</h2><span class="sec-badge" style="background:#ef4444" data-cat="policy" data-total="2">2</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#ef4444" data-cat="policy" data-src="IT之家" data-text="英国政府宣布投入 25 亿英镑，提升进攻性网络能力 it之家 12 月 9 日消息，据路透社报道，英国政府当地时间周三表示，将投入 25 亿英镑 （it之家注：现汇率约合 217.13 亿元人民币） 的资金，在四年内增强其进攻性网络能力，以应对敌对势力并提高针对英国发动攻击的代价。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/164.htm" target="_blank" rel="noopener">英国政府宣布投入 25 亿英镑，提升进攻性网络能力</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，据路透社报道，英国政府当地时间周三表示，将投入 25 亿英镑 （IT之家注：现汇率约合 217.13 亿元人民币） 的资金，在四年内增强其进攻性网络能力，以应对敌对势力并提高针对英国发动攻击的代价。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#ef4444">⚖️ 政策与安全</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/164.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 07:15</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#ef4444" data-cat="policy" data-src="IT之家" data-text="消息称亚马逊有望获得英国最大数据中心建设权，总设计容量可达 3.2gw it之家 12 月 9 日消息，英国独立电视台 (itv) 当地时间 7 日报道称，amazon（亚马逊）目前在英国提赛德旧 redcar 钢铁厂所在土地的所有权争夺中处于优势地位。 该地块有望成为英国最大数据中心的所在地 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/039/156.htm" target="_blank" rel="noopener">消息称亚马逊有望获得英国最大数据中心建设权，总设计容量可达 3.2GW</a></div>
+      <p class="sum">IT之家 12 月 9 日消息，英国独立电视台 (ITV) 当地时间 7 日报道称，Amazon（亚马逊）目前在英国提赛德旧 Redcar 钢铁厂所在土地的所有权争夺中处于优势地位。 该地块有望成为英国最大数据中心的所在地 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#ef4444">⚖️ 政策与安全</span>
+        <a class="srclink" href="https://www.ithome.com/1/039/156.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-09 06:53</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div></div></section><p class="note" id="no-res" hidden style="text-align:center;padding:34px 0">🫙 没有匹配的条目——试试更换信源或关键词</p>
+<footer><div class="container"><hr>
+<p style="color:#ef4444">⚠️ 数据源异常（连续失败），已自动容错：AI Hot 每日精选(106天：页面结构变化：未找到 initialItems), Reddit 免费线报(28天：429 Client Error: Too Many Requests for url: https://www.red)</p>
+<p>报告生成时间：2026-12-09 10:05 ｜ 数据库累计收录 8986 条</p>
+<p>来源分布：IT之家(20)、TechCrunch AI(16)、GitHub(9)、The Verge AI(8)、HuggingFace(7)、量子位(7)、爱范儿(5)</p>
+<p>本报告由 AI 项目信息收集平台自动抓取公开数据源生成，内容版权归原作者所有。</p>
+<p><a href="weekly.html">📊 查看近 7 天周报</a> ｜ <a href="index.html">← 返回历史报告列表</a></p>
+</div></footer>
+
+<script>
+(function () {
+  // 板块折叠：点击标题在展开/折叠间切换
+  document.querySelectorAll("[data-sec] .sec-head").forEach(function (h) {
+    h.addEventListener("click", function () {
+      var sec = h.closest("section");
+      if (sec) sec.classList.toggle("collapsed");
+    });
+  });
+  // 点导航 chip 时展开对应分类；若正有热词/搜索/信源筛选，则一并清空，
+  // 避免某分类被筛选隐藏后「点不开」
+  document.querySelectorAll('nav.cats a.chip[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      src = ""; q = ""; kw = "";
+      var sel = document.getElementById("srcsel"); if (sel) sel.value = "";
+      var qbox = document.getElementById("q"); if (qbox) qbox.value = "";
+      document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+      var id = a.getAttribute("href").slice(1);
+      var sec = document.getElementById(id);
+      if (sec) {
+        sec.classList.toggle("collapsed");            // 点击类目按钮折叠/展开
+        if (!sec.classList.contains("collapsed")) {
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      apply();
+    });
+  });
+
+  var src = "";   // 选中的信源，空 = 全部
+  var q = "";     // 搜索关键词（小写）
+  var kw = "";    // 今日热词筛选（小写）
+  // 规范化：与后端热词计数同一套规则（去空格/连字符/标点，保留字母数字与中文），
+  // 让 "Claude5" 也能命中卡片里的 "Claude 5"，且热词条数 = 实际筛出卡片数
+  function _norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9一-鿿]/g, ""); }
+  function matches(c) {
+    if (src && c.getAttribute("data-src") !== src) return false;
+    var raw = (c.getAttribute("data-text") || "");
+    if (q) {
+      var nq = _norm(q), ntq = _norm(raw);
+      if (nq && ntq.indexOf(nq) === -1) return false;
+    }
+    if (kw) {
+      var nk = _norm(kw), ntk = _norm(raw);
+      if (nk && ntk.indexOf(nk) === -1) return false;
+    }
+    return true;
+  }
+  function apply() {
+    var filtering = !!(src || q || kw);
+    var n = 0, firstVisible = null;
+    var catCounts = {};   // 各分类「筛选后命中数」
+    document.querySelectorAll(".card[data-src]").forEach(function (c) {
+      var ok = matches(c);
+      if (!ok) {
+        c.style.display = "none";
+        return;
+      }
+      if (filtering) {
+        // 筛选命中：真正移除 .beyond（空 inline display 无法覆盖 CSS 的
+        // .card.beyond{display:none}），隐藏卡片才能显现
+        c.classList.remove("beyond");
+        c.style.display = "";
+      } else if (c.hasAttribute("data-beyond")) {
+        // 无筛选：恢复「加载更多」之前的隐藏状态
+        c.classList.add("beyond");
+        c.style.display = "none";
+      } else {
+        c.style.display = "";
+      }
+      n++; if (!firstVisible) firstVisible = c;
+      var cat = c.getAttribute("data-cat");
+      if (cat) catCounts[cat] = (catCounts[cat] || 0) + 1;
+    });
+    // 更新分类数字：导航 chip 与板块徽标显示「筛选后命中数」，其求和 = 热词 ×N；
+    // 无筛选时恢复各分类总数。导航 chip 命中为 0 时隐藏，避免干扰。
+    document.querySelectorAll("[data-cat][data-total]").forEach(function (el) {
+      var cat = el.getAttribute("data-cat");
+      var total = el.getAttribute("data-total") || "0";
+      var span = el.querySelector(".n") || el;
+      if (filtering) {
+        var v = catCounts[cat] || 0;
+        if (el.classList.contains("chip")) el.style.display = v ? "" : "none";
+        span.textContent = v;
+      } else {
+        if (el.classList.contains("chip")) el.style.display = "";
+        span.textContent = total;
+      }
+    });
+    // 没有可见卡片的分类板块整体隐藏
+    document.querySelectorAll("[data-sec]").forEach(function (sec) {
+      var cards = sec.querySelectorAll(".card[data-src]");
+      var any = Array.prototype.some.call(cards, function (c) {
+        return c.style.display !== "none";
+      });
+      sec.style.display = any ? "" : "none";
+    });
+    var nr = document.getElementById("no-res");
+    if (nr) nr.hidden = n > 0;
+    var cnt = document.getElementById("match-cnt");
+    if (cnt) cnt.textContent = (src || q || kw) ? ("匹配 " + n + " 条") : "";
+    // 筛选后把视口移到第一条命中结果：避免当前板块被隐藏后「以为没筛选」
+    if (filtering && firstVisible) {
+      var r = firstVisible.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.top < 0 || r.top > vh) {
+        firstVisible.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+  // 「加载更多」：展开该板块超出封顶、默认隐藏的卡片（移除 beyond 类与标记，永久展开）
+  document.querySelectorAll(".more-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sec = document.getElementById(btn.getAttribute("data-sec"));
+      if (sec) sec.querySelectorAll(".card.beyond").forEach(function (c) {
+        c.classList.remove("beyond");
+        c.removeAttribute("data-beyond");
+        c.style.display = "";
+      });
+      btn.style.display = "none";
+    });
+  });
+  var sel = document.getElementById("srcsel");
+  if (sel) sel.addEventListener("change", function () {
+    src = sel.value;
+    apply();
+  });
+  var qbox = document.getElementById("q");
+  if (qbox) qbox.addEventListener("input", function () {
+    q = qbox.value.trim().toLowerCase();
+    kw = "";                                   // 手动搜索时清除热词高亮
+    document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+    apply();
+  });
+  // 点击「今日热词」：筛选包含该词的条目，再次点击取消
+  document.querySelectorAll(".chip.kw").forEach(function (chip) {
+    chip.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chip.click(); }
+    });
+    chip.addEventListener("click", function () {
+      var k = (chip.getAttribute("data-kw") || "").toLowerCase();
+      if (!k) return;
+      if (kw === k) {
+        kw = "";
+        chip.classList.remove("active");
+      } else {
+        kw = k;
+        document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+      }
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+
+</body>
+</html>
